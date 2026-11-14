@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>콘솔 — BRIXEL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="brixel.css">
+<script src="brixel.js"></script>
+<style>
+body{font-size:14px;line-height:1.55;background:var(--brx-bg-subtle)}
+/* 틀: 스파르타 대시보드 (240 사이드바 + 56 상단바) */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;background:var(--brx-surface);border-right:1px solid var(--brx-line);padding:0 var(--sp-3) var(--sp-4)}
+.side .logo{height:56px;padding:0 8px;font-size:17px}
+.nav-grp{margin:var(--sp-4) 8px 4px;font-size:12px;font-weight:600;color:var(--brx-text-tertiary)}
+.nav a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--r-sm);color:var(--brx-text-secondary);font-size:14px;font-weight:500;text-decoration:none}
+.nav a:hover{background:var(--brx-surface-sunken);color:var(--brx-text)}
+.nav a[aria-current]{background:var(--brx-accent-soft);color:var(--brx-accent-text);font-weight:600}
+.nav a .count{margin-left:auto;font-size:12px;color:var(--brx-text-tertiary)}
+.side-foot{margin-top:auto;padding-top:var(--sp-4);border-top:1px solid var(--brx-line)}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:var(--sp-3);height:56px;padding:0 var(--sp-6);background:color-mix(in srgb,var(--brx-bg-subtle) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--brx-line)}
+.topbar .status-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brx-text-secondary);text-decoration:none}
+.topbar .status-link .dot{width:8px;height:8px;border-radius:50%;background:var(--brx-success)}
+.topbar .spacer{flex:1}
+.user{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;border-radius:var(--r-sm);font-size:13px}
+.avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brx-accent-soft);color:var(--brx-accent-text);font-weight:700}
+.drawer-btn{display:none}
+.page{padding:var(--sp-6);max-width:1200px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;margin-bottom:var(--sp-5)}
+.page-head h1{font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.page-head p{color:var(--brx-text-secondary);margin-top:4px}
+.stack{display:grid;gap:var(--sp-4)}
+.panel{padding:var(--sp-5)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.panel-head h2{font-size:17px;font-weight:600}
+.panel-head p{font-size:13px;color:var(--brx-text-tertiary);margin-top:2px}
+
+/* 공지: 한 줄 */
+.notice{display:flex;align-items:center;gap:var(--sp-3);padding:12px var(--sp-4);border:1px solid var(--brx-line);border-radius:var(--r-md);background:var(--brx-surface);font-size:14px}
+.notice .icon{color:var(--brx-accent-text)}
+.notice span{flex:1;min-width:0}
+.notice a{white-space:nowrap;font-weight:600;text-decoration:none}
+
+/* 지표 */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
+.metric{padding:var(--sp-4) var(--sp-5)}
+.metric span{font-size:13px;color:var(--brx-text-secondary)}
+.metric b{display:block;font-size:24px;font-weight:700;margin-top:2px}
+.metric b small{font-size:14px;font-weight:500;color:var(--brx-text-tertiary)}
+.metric .bar{margin-top:10px}
+.metric em{font-style:normal;font-size:12px;color:var(--brx-text-tertiary)}
+
+/* 서버 목록 */
+.srv-row{cursor:pointer}
+.srv-row:hover td{background:var(--brx-bg-subtle)}
+.srv-name{display:flex;align-items:center;gap:var(--sp-3)}
+.srv-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-sm);background:var(--brx-surface-sunken);color:var(--brx-text-secondary)}
+.srv-name b{display:block;font-size:14px;color:var(--brx-text)}
+.srv-name small{font-size:12px;color:var(--brx-text-tertiary)}
+.mini{display:grid;grid-template-columns:44px 64px;align-items:center;gap:8px;font-size:12px}
+
+/* 시작 안내 */
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);list-style:none;margin:0;padding:0;counter-reset:g}
+.guide li{display:grid;grid-template-columns:28px 1fr;gap:var(--sp-3)}
+.guide li::before{counter-increment:g;content:counter(g);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brx-surface-sunken);font-size:13px;font-weight:700;color:var(--brx-text-secondary)}
+.guide b{display:block;font-weight:600}
+.guide span{color:var(--brx-text-secondary);font-size:13px}
+.guide code{font:12px var(--mono);background:var(--brx-surface-sunken);padding:1px 5px;border-radius:4px}
+
+/* 서버 상세 */
+.back{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--brx-text-tertiary);text-decoration:none}
+.back:hover{color:var(--brx-text)}
+.title-line{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.power{display:flex;gap:var(--sp-2)}
+.detail-tabs{margin-bottom:var(--sp-5)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0}
+.info div{padding:var(--sp-3) 0;border-top:1px solid var(--brx-line)}
+.info dt{font-size:12px;color:var(--brx-text-tertiary)}
+.info dd{margin:2px 0 0;font-weight:500}
+.copy{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px}
+.copy button{border:0;background:none;color:var(--brx-text-tertiary);cursor:pointer;padding:2px;border-radius:4px}
+.copy button:hover{color:var(--brx-text);background:var(--brx-surface-sunken)}
+.console-box .term{height:340px;margin-bottom:var(--sp-3)}
+.cmd{display:flex;gap:var(--sp-2)}
+.cmd .input{font-family:var(--mono);font-size:13px}
+.path{display:flex;align-items:center;gap:6px;font:13px var(--mono);color:var(--brx-text-secondary)}
+.files td{padding-top:10px;padding-bottom:10px}
+.fname{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--brx-text)}
+.fname .icon{width:18px;height:18px;color:var(--brx-text-tertiary)}
+.fname.dir .icon{color:var(--brx-accent-text)}
+.env-row{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:var(--sp-2);align-items:center;padding:var(--sp-2) 0}
+.env-row+.env-row{border-top:1px solid var(--brx-line)}
+.env-key{font:600 13px var(--mono)}
+.empty{display:grid;justify-items:center;text-align:center;gap:var(--sp-2);padding:var(--sp-7) var(--sp-4)}
+.empty .icon{width:32px;height:32px;color:var(--brx-text-tertiary)}
+.empty b{font-size:16px}
+.empty p{color:var(--brx-text-secondary);max-width:36em}
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp-6)}
+.feat-item{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:12px 0;border-bottom:1px solid var(--brx-line)}
+.feat-item b{display:block;font-weight:600}
+.feat-item span{font-size:13px;color:var(--brx-text-tertiary)}
+.switch{position:relative;flex:none;width:44px;height:26px;margin:0;appearance:none;background:var(--brx-line-strong);border-radius:var(--r-full);cursor:pointer;transition:background var(--dur) var(--ease)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform var(--dur) var(--ease)}
+.switch:checked{background:var(--brx-accent)}.switch:checked::after{transform:translateX(18px)}
+.sumbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;margin-top:var(--sp-4);padding:var(--sp-4);border-radius:var(--r-md);background:var(--brx-surface-sunken)}
+.sumbar b{font-size:20px}
+.sumbar span{font-size:13px;color:var(--brx-text-secondary)}
+.renew{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--sp-4);align-items:start}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--brx-line)}
+.kv span{color:var(--brx-text-secondary)}
+[hidden]{display:none!important}
+.backdrop{display:none}
+
+@media (max-width:1100px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.guide{grid-template-columns:1fr}.renew{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;top:0;z-index:40;width:260px;transform:translateX(-100%);transition:transform var(--dur) var(--ease)}
+  .app.open .side{transform:none}
+  .app.open .backdrop{display:block;position:fixed;inset:0;z-index:30;background:var(--brx-scrim)}
+  .drawer-btn{display:grid}
+  .topbar{padding:0 var(--sp-4)}
+  .user .name{display:none}
+  .page{padding:var(--sp-5) var(--sp-4)}
+  .info{grid-template-columns:1fr 1fr}
+  .feat-list{grid-template-columns:1fr}
+  .env-row{grid-template-columns:1fr auto}.env-row .input{grid-column:1/-1;grid-row:2}
+  .hide-m{display:none}
+  .power .btn span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-note">디자인 데모입니다. 실제 서버·결제와 연결되어 있지 않습니다.</div>
+<div class="app" id="app">
+  <aside class="side" aria-label="콘솔 메뉴">
+    <a class="logo" href="index.html"><img src="https://dev.js-server.click/brand/brixel-symbol-48.png" alt="" width="26" height="26">BRIXEL</a>
+    <nav class="nav">
+      <div class="nav-grp">호스팅</div>
+      <a href="#dashboard" data-nav="dashboard"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>대시보드</a>
+      <a href="#server" data-nav="server"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>내 서버<span class="count">1</span></a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v3M8 8h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3Z"/><path d="M9.5 13h.01M14.5 13h.01"/></svg>원클릭 봇 스토어</a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>내 프로그램</a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg>내 라이선스</a>
+      <div class="nav-grp">결제</div>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>결제·청구<span class="count">6</span></a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>청구서</a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>환불 내역</a>
+      <div class="nav-grp">도움말</div>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h6"/></svg>사용 가이드</a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>고객지원</a>
+    </nav>
+    <div class="side-foot nav"><a href="#"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>계정 설정</a><a href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>로그아웃</a></div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div>
+    <header class="topbar">
+      <button class="icon-btn drawer-btn" id="drawer" aria-label="메뉴 열기"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="status-link hide-m" href="#"><span class="dot"></span>모든 노드 정상</a>
+      <span class="spacer"></span>
+      <button class="icon-btn" data-theme-toggle aria-label="테마 전환"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor"/></svg></button>
+      <div class="user"><span class="avatar">B</span><span class="name">BRIXEL 테스트 계정</span></div>
+    </header>
+
+    <!-- 대시보드 -->
+    <main class="page" id="view-dashboard">
+      <div class="page-head">
+        <div><h1>안녕하세요, 테스트 계정님</h1><p>서버 1개가 실행 중이에요.</p></div>
+        <a class="btn btn-primary" href="product.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>서버 만들기</a>
+      </div>
+      <div class="stack">
+        <div class="notice"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>개인정보 처리방침이 10월 12일에 바뀌었어요.</span><a href="#">자세히</a></div>
+
+        <div class="metrics num">
+          <div class="card metric"><span>전체 서버</span><b>1</b></div>
+          <div class="card metric"><span>실행 중</span><b>1</b></div>
+          <div class="card metric"><span>활성 라이선스</span><b>0</b></div>
+          <div class="card metric"><span>결제 확인 중</span><b>6</b><em>입금 확인 후 자동 처리</em></div>
+        </div>
+
+        <section class="card panel">
+          <div class="panel-head"><div><h2>내 서버</h2><p>행을 누르면 서버 관리로 이동해요.</p></div><a class="btn btn-ghost btn-s" href="#">이전 서버 내역</a></div>
+          <div class="table-wrap" style="border:0;border-radius:0">
+            <table class="num">
+              <thead><tr><th>서버</th><th>상태</th><th class="hide-m">CPU</th><th class="hide-m">메모리</th><th class="hide-m">노드</th><th class="r hide-m">다음 결제</th></tr></thead>
+              <tbody>
+                <tr class="srv-row" onclick="location.hash='server'">
+                  <td><div class="srv-name"><span class="srv-icon hide-m"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><div><a href="#server" style="color:inherit;text-decoration:none"><b>테스트 디스코드 봇 호스팅</b></a><small>디스코드 봇 Lite · Node.js</small></div></div></td>
+                  <td><span class="badge b-success"><span class="dot"></span>실행 중</span></td>
+                  <td class="hide-m"><div class="mini"><span>12%</span><div class="bar"><i style="width:16%"></i></div></div></td>
+                  <td class="hide-m"><div class="mini"><span>98MB</span><div class="bar"><i style="width:38%"></i></div></div></td>
+                  <td class="hide-m">js-server-node</td>
+                  <td class="r hide-m">12월 8일</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card panel">
+          <div class="panel-head"><div><h2>처음이라면</h2><p>봇을 올리는 세 단계예요.</p></div><a class="btn btn-ghost btn-s" href="#">사용 가이드</a></div>
+          <ol class="guide">
+            <li><div><b>토큰 넣기</b><span>환경변수 탭에서 <code>DISCORD_TOKEN</code>을 저장해요.</span></div></li>
+            <li><div><b>코드 올리기</b><span>파일 탭에 <code>index.js</code>나 <code>main.py</code>를 올려요.</span></div></li>
+            <li><div><b>시작</b><span>시작 버튼을 누르고 콘솔 탭에서 로그를 확인해요.</span></div></li>
+          </ol>
+        </section>
+      </div>
+    </main>
+
+    <!-- 서버 상세 -->
+    <main class="page" id="view-server" hidden>
+      <a class="back" href="#dashboard"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m15 6-6 6 6 6"/></svg>내 서버</a>
+      <div class="page-head" style="margin-top:8px">
+        <div>
+          <div class="title-line"><h1>테스트 디스코드 봇 호스팅</h1><span class="badge b-success" id="state"><span class="dot"></span>실행 중</span></div>
+          <p>디스코드 봇 Lite · Node.js · js-server-node</p>
+        </div>
+        <div class="power">
+          <button class="btn btn-outline" id="restart"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3v5h-5"/></svg><span>재시작</span></button>
+          <button class="btn btn-danger-outline" id="stop"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>정지</span></button>
+        </div>
+      </div>
+
+      <div class="tabs detail-tabs" role="tablist" id="dt" data-single="aria-selected">
+        <button class="tab" role="tab" aria-selected="true" data-panel="ov">개요</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="con">콘솔</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="files">파일</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="env">환경변수</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="bk">백업</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="oc">원클릭 봇</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="pay">결제·연장</button>
+      </div>
+
+      <div data-panels="dt">
+        <!-- 개요 -->
+        <div data-panel-id="ov" class="stack">
+          <div class="metrics num">
+            <div class="card metric"><span>CPU</span><b>12<small>% / 75%</small></b><div class="bar"><i style="width:16%"></i></div></div>
+            <div class="card metric"><span>메모리</span><b>98<small>MB / 256MB</small></b><div class="bar"><i style="width:38%"></i></div></div>
+            <div class="card metric"><span>저장 공간</span><b>212<small>MB / 1GB</small></b><div class="bar"><i style="width:21%"></i></div></div>
+            <div class="card metric"><span>가동 시간</span><b>3<small>일</small> 4<small>시간</small></b><em>마지막 시작 11월 11일 09:58</em></div>
+          </div>
+          <section class="card panel">
+            <div class="panel-head"><h2>서버 정보</h2></div>
+            <dl class="info num">
+              <div><dt>상품</dt><dd>디스코드 봇 Lite</dd></div>
+              <div><dt>런타임</dt><dd>Node.js (Egg #20)</dd></div>
+              <div><dt>노드</dt><dd>js-server-node</dd></div>
+              <div><dt>접속 주소</dt><dd class="copy">node1.example:25601<button aria-label="주소 복사"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></dd></div>
+              <div><dt>만든 날</dt><dd>2026년 11월 8일</dd></div>
+              <div><dt>다음 결제</dt><dd>2026년 12월 8일 · 1,500원</dd></div>
+            </dl>
+          </section>
+        </div>
+
+        <!-- 콘솔 -->
+        <section data-panel-id="con" class="card panel console-box" hidden>
+          <div class="panel-head"><div><h2>콘솔</h2><p>봇이 출력하는 로그가 실시간으로 표시돼요.</p></div><button class="btn btn-outline btn-s">로그 내려받기</button></div>
+          <div class="term" id="log"><span class="dim">[09:58:02]</span> 서버를 시작합니다<br><span class="dim">[09:58:04]</span> npm install --production<br><span class="dim">[09:58:19]</span> added 42 packages in 14s<br><span class="dim">[09:58:20]</span> node index.js<br><span class="dim">[09:58:22]</span> <span class="ok">Logged in as TicketBot#2048</span><br><span class="dim">[09:58:23]</span> 슬래시 명령어 12개 등록<br><span class="dim">[10:14:51]</span> <span class="warn">[warn] Rate limited on /channels/…/messages, retry in 1.2s</span><br><span class="dim">[14:05:37]</span> 티켓 #128 생성<br><span class="dim">[14:09:02]</span> 티켓 #127 닫힘</div>
+          <form class="cmd" onsubmit="event.preventDefault();const v=cmdin.value.trim();if(v){log.insertAdjacentHTML('beforeend','<br><span class=dim>&gt;</span> '+v.replace(/[<&]/g,''));log.scrollTop=1e9;cmdin.value=''}"><label class="sr-only" for="cmdin">명령어</label><input id="cmdin" class="input" placeholder="명령어 입력 (예: help)" autocomplete="off"><button class="btn btn-secondary">보내기</button></form>
+        </section>
+
+        <!-- 파일 -->
+        <section data-panel-id="files" class="card panel" hidden>
+          <div class="panel-head"><div class="path"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>/home/container</div><div class="power"><button class="btn btn-outline btn-s">새 파일</button><button class="btn btn-primary btn-s">업로드</button></div></div>
+          <div class="table-wrap files" style="border:0;border-radius:0">
+            <table class="num">
+              <thead><tr><th>이름</th><th class="r">크기</th><th class="r hide-m">수정</th><th><span class="sr-only">작업</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="fname dir"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>commands</span></td><td class="r">—</td><td class="r hide-m">11월 10일</td><td class="r"><button class="icon-btn" aria-label="commands 작업"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></svg></button></td></tr>
+                <tr><td><span class="fname dir"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>node_modules</span></td><td class="r">—</td><td class="r hide-m">11월 11일</td><td class="r"><button class="icon-btn" aria-label="node_modules 작업"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></svg></button></td></tr>
+                <tr><td><span class="fname"><svg class="icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>index.js</span></td><td class="r">4.2KB</td><td class="r hide-m">11월 10일</td><td class="r"><button class="icon-btn" aria-label="index.js 작업"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></svg></button></td></tr>
+                <tr><td><span class="fname"><svg class="icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>package.json</span></td><td class="r">612B</td><td class="r hide-m">11월 8일</td><td class="r"><button class="icon-btn" aria-label="package.json 작업"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></svg></button></td></tr>
+                <tr><td><span class="fname"><svg class="icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>.env</span></td><td class="r">88B</td><td class="r hide-m">11월 8일</td><td class="r"><button class="icon-btn" aria-label=".env 작업"><svg class="icon" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></svg></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 환경변수 -->
+        <section data-panel-id="env" class="card panel" hidden>
+          <div class="panel-head"><div><h2>환경변수</h2><p>저장하면 다음 시작부터 적용돼요. 값은 서버의 .env 파일에만 저장돼요.</p></div></div>
+          <div class="env-row"><label class="env-key" for="e1">DISCORD_TOKEN</label><input id="e1" class="input input-mono" type="password" value="MTIzNDU2Nzg5MDEyMzQ1Njc4OQ.demo"><button class="btn btn-ghost btn-s" onclick="e1.type=e1.type==='password'?'text':'password'">보기</button></div>
+          <div class="env-row"><label class="env-key" for="e2">STARTUP_FILE</label><input id="e2" class="input input-mono" value="index.js"><span></span></div>
+          <div class="env-row"><label class="env-key" for="e3">NODE_OPTIONS</label><input id="e3" class="input input-mono" value="--enable-source-maps"><span></span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:var(--sp-4)"><button class="btn btn-outline">변수 추가</button><button class="btn btn-primary">저장</button></div>
+        </section>
+
+        <!-- 백업 -->
+        <section data-panel-id="bk" class="card" hidden>
+          <div class="empty"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><b>이 요금제는 백업을 만들 수 없어요</b><p>디스코드 봇 Lite의 백업 한도는 0개예요. 중요한 파일은 파일 탭에서 내려받아 두세요.</p><a class="btn btn-outline" href="product.html#compare" style="margin-top:8px">요금제 비교</a></div>
+        </section>
+
+        <!-- 원클릭 봇 -->
+        <section data-panel-id="oc" class="card panel" hidden>
+          <div class="panel-head"><div><h2>원클릭 봇 기능</h2><p>켜는 기능 수에 따라 다음 달 요금이 바뀌어요. 이 서버는 예시로 보여 드려요.</p></div><span class="badge b-info">예시</span></div>
+          <div class="feat-list" id="feats">
+            <label class="feat-item"><div><b>티켓</b><span>버튼으로 1:1 문의 채널 열기</span></div><input type="checkbox" class="switch" checked></label>
+            <label class="feat-item"><div><b>인증</b><span>버튼 인증 후 역할 부여</span></div><input type="checkbox" class="switch" checked></label>
+            <label class="feat-item"><div><b>임시 음성방</b><span>들어가면 생기고 비면 삭제</span></div><input type="checkbox" class="switch"></label>
+            <label class="feat-item"><div><b>서버 인원 통계</b><span>음성 채널 이름으로 인원 표시</span></div><input type="checkbox" class="switch"></label>
+            <label class="feat-item"><div><b>링크 차단</b><span>초대 링크·단축 URL 자동 삭제</span></div><input type="checkbox" class="switch"></label>
+            <label class="feat-item"><div><b>워터마크 제거</b><span>봇 메시지의 BRIXEL 표시 숨기기</span></div><input type="checkbox" class="switch" id="wm"></label>
+          </div>
+          <div class="sumbar num"><div><span id="ocdesc">기능 2개</span><br><b id="ocprice">월 2,250원</b></div><button class="btn btn-primary">변경 저장</button></div>
+        </section>
+
+        <!-- 결제·연장 -->
+        <div data-panel-id="pay" class="renew" hidden>
+          <section class="card panel">
+            <div class="panel-head"><h2>이용 정보</h2></div>
+            <div class="kv"><span>요금제</span><b>디스코드 봇 Lite</b></div>
+            <div class="kv"><span>월 요금</span><b class="num">1,500원</b></div>
+            <div class="kv"><span>만료일</span><b class="num">2026년 12월 8일</b></div>
+            <div class="kv" style="border:0"><span>상태</span><span class="badge b-success">이용 중</span></div>
+          </section>
+          <section class="card panel">
+            <div class="panel-head"><h2>연장하기</h2></div>
+            <div class="seg" id="months" data-single="aria-pressed" style="display:flex"><button aria-pressed="true" data-m="1" style="flex:1">1개월</button><button aria-pressed="false" data-m="3" style="flex:1">3개월</button><button aria-pressed="false" data-m="12" style="flex:1">12개월</button></div>
+            <div class="kv num" style="margin-top:var(--sp-4)"><span>연장 후 만료일</span><b id="newexp">2027년 1월 8일</b></div>
+            <div class="kv num" style="border:0"><span>결제 금액</span><b id="renewprice" style="font-size:20px">1,500원</b></div>
+            <button class="btn btn-primary btn-l btn-block" id="renewbtn">1,500원 결제하기</button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+const won = (n) => n.toLocaleString("ko-KR") + "원";
+// 화면 전환 (#dashboard / #server)
+function route() {
+  const v = location.hash === "#server" ? "server" : "dashboard";
+  document.getElementById("view-dashboard").hidden = v !== "dashboard";
+  document.getElementById("view-server").hidden = v !== "server";
+  document.querySelectorAll("[data-nav]").forEach((a) => a.dataset.nav === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  app.classList.remove("open"); scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+drawer.onclick = () => app.classList.add("open");
+backdrop.onclick = () => app.classList.remove("open");
+// 원클릭 요금: 기본 2,000원(기능 1개) + 추가 250원, 상한 4,500원, 워터마크 +1,000원 (one-click-bot-pricing.ts 와 같은 식)
+function ocCalc() {
+  const n = [...feats.querySelectorAll(".switch:not(#wm)")].filter((x) => x.checked).length;
+  const p = n ? Math.min(2000 + (n - 1) * 250, 4500) + (wm.checked ? 1000 : 0) : 0;
+  ocdesc.textContent = n ? `기능 ${n}개${wm.checked ? " · 워터마크 제거" : ""}` : "기능을 1개 이상 켜 주세요";
+  ocprice.textContent = n ? "월 " + won(p) : "—";
+}
+feats.addEventListener("change", ocCalc); ocCalc();
+// 연장 개월
+months.addEventListener("change", (e) => {
+  const m = +e.detail.dataset.m, d = new Date(2026, 11, 8); d.setMonth(d.getMonth() + m);
+  newexp.textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+  renewprice.textContent = won(1500 * m); renewbtn.textContent = won(1500 * m) + " 결제하기";
+});
+// 전원 버튼 데모
+stop.onclick = () => { const on = stop.dataset.off !== "1"; stop.dataset.off = on ? "1" : "0";
+  state.className = "badge " + (on ? "b-neutral" : "b-success"); state.innerHTML = '<span class="dot"></span>' + (on ? "정지됨" : "실행 중");
+  stop.innerHTML = on ? '<svg class="icon" viewBox="0 0 24 24"><path d="M7 5v14l12-7Z"/></svg><span>시작</span>' : '<svg class="icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>정지</span>';
+  stop.className = "btn " + (on ? "btn-primary" : "btn-danger-outline"); };
+</script>
+</body>
+</html>

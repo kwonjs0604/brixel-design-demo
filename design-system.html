@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko" data-site-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRIXEL 디자인 시스템 초안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ── 3.1 원시 팔레트 ── */
+:root{
+  --p-blue-50:#E8F3FF;--p-blue-500:#3182F6;--p-blue-600:#1B64DA;--p-blue-700:#1957C2;--p-blue-300d:#64A8FF;
+  --p-grey-50:#F9FAFB;--p-grey-100:#F2F4F6;--p-grey-200:#E5E8EB;--p-grey-300:#D1D6DB;--p-grey-400:#B0B8C1;
+  --p-grey-500:#8B95A1;--p-grey-600:#6B7684;--p-grey-700:#4E5968;--p-grey-800:#333D4B;--p-grey-900:#191F28;
+}
+/* ── 3.2 역할 토큰: 라이트 ── */
+:root{
+  --brx-bg:#FFFFFF;--brx-bg-subtle:#F9FAFB;--brx-surface:#FFFFFF;--brx-surface-sunken:#F2F4F6;
+  --brx-text:#191F28;--brx-text-secondary:#4E5968;--brx-text-tertiary:#6B7684;--brx-text-disabled:#B0B8C1;
+  --brx-line:#E5E8EB;--brx-line-strong:#D1D6DB;
+  --brx-accent:#1B64DA;--brx-accent-hover:#1957C2;--brx-accent-text:#1B64DA;--brx-accent-soft:#E8F3FF;
+  --brx-ink:#191F28;--brx-ink-fg:#FFFFFF;
+  --brx-success:#027432;--brx-success-soft:#E6F7EC;
+  --brx-warning:#9A5100;--brx-warning-soft:#FFF4E0;
+  --brx-danger:#D22030;--brx-danger-soft:#FFEBEC;
+  --brx-focus:#1B64DA;--brx-scrim:rgb(0 0 0/.45);
+  /* 3.3 타이포 */
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  /* 3.4 간격·라운드·그림자·모션 */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;--sp-9:96px;
+  --r-xs:6px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-full:999px;
+  --shadow-pop:0 4px 12px rgb(25 31 40/.08),0 1px 2px rgb(25 31 40/.06);
+  --shadow-modal:0 12px 32px rgb(25 31 40/.12);
+  --ease:cubic-bezier(.22,.61,.36,1);--dur-fast:120ms;--dur:200ms;--dur-slow:320ms;
+  color-scheme:light;
+}
+/* ── 다크 ── */
+html[data-site-theme="dark"]{
+  --brx-bg:#17171C;--brx-bg-subtle:#202027;--brx-surface:#202027;--brx-surface-sunken:#2C2C35;
+  --brx-text:#FFFFFF;--brx-text-secondary:#C3C3C6;--brx-text-tertiary:#9E9EA4;--brx-text-disabled:#62626D;
+  --brx-line:#3C3C47;--brx-line-strong:#4D4D59;
+  --brx-accent:#1B64DA;--brx-accent-hover:#1957C2;--brx-accent-text:#64A8FF;--brx-accent-soft:#202C4D;
+  --brx-ink:#F2F4F6;--brx-ink-fg:#191F28;
+  --brx-success:#4CC97A;--brx-success-soft:#16301F;
+  --brx-warning:#FFB134;--brx-warning-soft:#3A2A10;
+  --brx-danger:#FF6B76;--brx-danger-soft:#3A1A1E;
+  --brx-focus:#64A8FF;--brx-scrim:rgb(0 0 0/.6);
+  --shadow-pop:0 4px 12px rgb(0 0 0/.4);--shadow-modal:0 12px 32px rgb(0 0 0/.5);
+  color-scheme:dark;
+}
+
+/* ── 기본 ── */
+*{box-sizing:border-box}
+body{margin:0;background:var(--brx-bg);color:var(--brx-text);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--brx-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 페이지 틀 */
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--sp-4);height:64px;padding:0 var(--sp-5);background:var(--brx-bg);border-bottom:1px solid var(--brx-line)}
+.topbar strong{font-size:17px}
+.topbar .spacer{flex:1}
+.layout{display:grid;grid-template-columns:220px 1fr;max-width:1280px;margin:0 auto}
+.toc{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);overflow:auto;padding:var(--sp-5) var(--sp-4);border-right:1px solid var(--brx-line)}
+.toc a{display:block;padding:6px 8px;border-radius:var(--r-sm);color:var(--brx-text-secondary);font-size:14px;text-decoration:none}
+.toc a:hover{background:var(--brx-surface-sunken);color:var(--brx-text)}
+main{padding:var(--sp-6) var(--sp-6) var(--sp-9);min-width:0}
+section{padding:var(--sp-7) 0;border-bottom:1px solid var(--brx-line)}
+section:first-child{padding-top:0}
+.sec-h{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-2)}
+.sec-h h2{margin:0;font-size:24px;line-height:1.35;font-weight:700;letter-spacing:-.015em}
+.src{font-size:12px;color:var(--brx-text-tertiary)}
+.lead{margin:0 0 var(--sp-5);color:var(--brx-text-secondary);font-size:14px;max-width:72ch}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
+.stack{display:grid;gap:var(--sp-4)}
+.label{font-size:13px;font-weight:600;color:var(--brx-text-secondary);margin:var(--sp-5) 0 var(--sp-2)}
+code{font-family:var(--mono);font-size:12px;color:var(--brx-text-secondary)}
+
+/* 견본 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--sp-3)}
+.sw{border:1px solid var(--brx-line);border-radius:var(--r-md);overflow:hidden;background:var(--brx-surface)}
+.sw i{display:flex;align-items:flex-end;height:64px;padding:8px;font:600 12px/1 var(--font);font-style:normal}
+.sw div{padding:8px 10px;font-size:12px;line-height:1.4}
+.sw b{display:block;font-size:13px}
+.ok{color:var(--brx-success);font-weight:600}.bad{color:var(--brx-danger);font-weight:600}
+
+/* 타이포 */
+.type-row{display:grid;grid-template-columns:150px 1fr;gap:var(--sp-4);align-items:baseline;padding:var(--sp-3) 0;border-top:1px solid var(--brx-line)}
+.t-display{font-size:48px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.t-h1{font-size:32px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.t-h2{font-size:24px;line-height:1.35;font-weight:700;letter-spacing:-.015em}
+.t-h3{font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.01em}
+.t-title{font-size:17px;line-height:1.45;font-weight:600}
+.t-body-lg{font-size:16px;line-height:1.6}
+.t-body{font-size:14px;line-height:1.55}
+.t-table{font-size:13px;line-height:1.45}
+.t-label{font-size:13px;line-height:1.3;font-weight:600}
+.t-caption{font-size:12px;line-height:1.4;font-weight:500}
+
+/* 간격·라운드·그림자 */
+.space{display:flex;align-items:center;gap:var(--sp-3);font-size:13px}
+.space span{display:block;height:16px;background:var(--brx-accent);border-radius:2px}
+.radii{display:flex;gap:var(--sp-4);flex-wrap:wrap}
+.radii div{width:104px;height:72px;display:grid;place-items:center;border:1px solid var(--brx-line-strong);background:var(--brx-surface-sunken);font-size:12px;text-align:center}
+.shadows{display:flex;gap:var(--sp-5);flex-wrap:wrap}
+.shadows div{width:200px;height:96px;display:grid;place-items:center;background:var(--brx-surface);border-radius:var(--r-lg);font-size:13px}
+
+/* 버튼 */
+.btn{--h:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--h);padding:0 16px;border:1px solid transparent;border-radius:var(--r-sm);font:600 15px/1 var(--font);cursor:pointer;text-decoration:none;transition:background var(--dur) var(--ease),transform var(--dur-fast) var(--ease),border-color var(--dur) var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-s{--h:32px;padding:0 12px;font-size:13px}
+.btn-l{--h:48px;padding:0 20px;font-size:16px;font-weight:700;border-radius:var(--r-md)}
+.btn-xl{--h:56px;padding:0 24px;font-size:17px;font-weight:700;border-radius:var(--r-md)}
+.btn-primary{background:var(--brx-accent);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--brx-accent-hover)}
+.btn-secondary{background:var(--brx-surface-sunken);color:var(--brx-text)}
+.btn-secondary:hover:not(:disabled){background:var(--brx-line)}
+.btn-neutral{background:var(--brx-ink);color:var(--brx-ink-fg)}
+.btn-neutral:hover:not(:disabled){opacity:.88}
+.btn-outline{background:transparent;color:var(--brx-text);border-color:var(--brx-line-strong)}
+.btn-outline:hover:not(:disabled){background:var(--brx-surface-sunken)}
+.btn-ghost{background:transparent;color:var(--brx-accent-text)}
+.btn-ghost:hover:not(:disabled){background:var(--brx-accent-soft)}
+.btn-danger{background:var(--brx-danger);color:#fff}
+html[data-site-theme="dark"] .btn-danger{color:#191F28}
+@media (pointer:coarse){.btn-s,.btn{min-height:44px}}
+
+/* 입력 */
+.field{display:grid;gap:6px;max-width:360px}
+.field label{font-size:13px;font-weight:600}
+.input,.select{height:44px;padding:0 12px;border:1px solid var(--brx-line-strong);border-radius:var(--r-sm);background:var(--brx-surface);color:var(--brx-text);font:400 15px var(--font);transition:border-color var(--dur) var(--ease)}
+.input::placeholder{color:var(--brx-text-tertiary)}
+.input:focus,.select:focus{outline:none;border-color:var(--brx-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--brx-focus) 25%,transparent)}
+.input.is-error{border-color:var(--brx-danger)}
+.help{font-size:12px;color:var(--brx-text-tertiary)}
+.help.err{color:var(--brx-danger)}
+.select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236B7684' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brx-accent)}
+.check .switch,.switch{position:relative;width:44px;height:26px;margin:0;appearance:none;background:var(--brx-line-strong);border-radius:var(--r-full);cursor:pointer;transition:background var(--dur) var(--ease)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform var(--dur) var(--ease)}
+.switch:checked{background:var(--brx-accent)}.switch:checked::after{transform:translateX(18px)}
+
+/* 카드 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-4)}
+.card{background:var(--brx-surface);border:1px solid var(--brx-line);border-radius:var(--r-lg);padding:var(--sp-5)}
+.card h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.card p{margin:0;font-size:14px;color:var(--brx-text-secondary)}
+a.card{display:block;color:inherit;text-decoration:none;transition:border-color var(--dur) var(--ease)}
+a.card:hover{border-color:var(--brx-line-strong)}
+.price{margin-top:var(--sp-4);font-size:20px;font-weight:700}
+
+/* 배지·칩 */
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:var(--r-xs);font-size:12px;font-weight:600;white-space:nowrap}
+.badge svg{width:8px;height:8px}
+.b-success{background:var(--brx-success-soft);color:var(--brx-success)}
+.b-warning{background:var(--brx-warning-soft);color:var(--brx-warning)}
+.b-danger{background:var(--brx-danger-soft);color:var(--brx-danger)}
+.b-info{background:var(--brx-accent-soft);color:var(--brx-accent-text)}
+.b-neutral{background:var(--brx-surface-sunken);color:var(--brx-text-secondary)}
+.chip{height:36px;padding:0 14px;border:1px solid var(--brx-line-strong);border-radius:var(--r-full);background:var(--brx-surface);color:var(--brx-text);font:500 14px var(--font);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brx-ink);color:var(--brx-ink-fg);border-color:var(--brx-ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--brx-text-secondary)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brx-accent)}
+
+/* 탭 */
+.tabs{display:flex;gap:var(--sp-5);border-bottom:1px solid var(--brx-line);overflow-x:auto}
+.tab{position:relative;padding:12px 0;border:0;background:none;color:var(--brx-text-tertiary);font:600 15px var(--font);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--brx-text)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brx-accent)}
+.seg{display:inline-flex;padding:3px;background:var(--brx-surface-sunken);border-radius:var(--r-md)}
+.seg button{height:34px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--brx-text-secondary);font:600 14px var(--font);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brx-surface);color:var(--brx-text);box-shadow:var(--shadow-pop)}
+
+/* 표 */
+.table-wrap{border:1px solid var(--brx-line);border-radius:var(--r-lg);overflow:auto;background:var(--brx-surface)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--brx-surface-sunken);color:var(--brx-text-secondary);font-weight:600;text-align:left;padding:10px 16px;white-space:nowrap}
+td{padding:0 16px;height:48px;border-top:1px solid var(--brx-line);white-space:nowrap}
+td.r,th.r{text-align:right}
+tr:hover td{background:var(--brx-bg-subtle)}
+.dense td{height:40px}
+
+/* 지표 */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--sp-3)}
+.metric{background:var(--brx-surface);border:1px solid var(--brx-line);border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-5)}
+.metric span{font-size:13px;color:var(--brx-text-secondary)}
+.metric b{display:block;margin-top:4px;font-size:24px;font-weight:700}
+.bar{height:6px;border-radius:var(--r-full);background:var(--brx-surface-sunken);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brx-accent);border-radius:inherit}
+
+/* 모달·토스트 */
+.modal-demo{position:relative;height:300px;border-radius:var(--r-lg);background:var(--brx-scrim);display:grid;place-items:center;overflow:hidden}
+.modal{width:min(400px,92%);background:var(--brx-surface);border-radius:var(--r-lg);padding:var(--sp-5);box-shadow:var(--shadow-modal)}
+.modal h3{margin:0 0 6px;font-size:18px}
+.modal p{margin:0 0 var(--sp-5);font-size:14px;color:var(--brx-text-secondary)}
+.modal .row{justify-content:flex-end}
+.toast{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--r-md);background:var(--p-grey-900);color:#fff;font-size:14px;box-shadow:var(--shadow-modal)}
+html[data-site-theme="dark"] .toast{background:#3C3C47}
+.toast svg{color:#4CC97A}
+
+/* 예시: 공개 히어로 */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-7);align-items:center;padding:var(--sp-8) var(--sp-6);border:1px solid var(--brx-line);border-radius:var(--r-lg)}
+.hero h1{margin:var(--sp-3) 0;font-size:44px;line-height:1.2;letter-spacing:-.02em}
+.hero p{margin:0 0 var(--sp-5);color:var(--brx-text-secondary);font-size:17px}
+.hero small{display:block;margin-top:var(--sp-4);font-size:13px;color:var(--brx-text-tertiary)}
+.term{background:#191F28;color:#E5E8EB;border-radius:var(--r-md);padding:var(--sp-4);font:13px/1.7 var(--mono)}
+.term .g{color:#4CC97A}
+/* 예시: 콘솔 */
+.console{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--brx-line);border-radius:var(--r-lg);overflow:hidden;background:var(--brx-bg-subtle)}
+.side{background:var(--brx-surface);border-right:1px solid var(--brx-line);padding:var(--sp-4) var(--sp-3);font-size:14px}
+.side .grp{font-size:12px;color:var(--brx-text-tertiary);margin:var(--sp-4) 8px 4px}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--r-sm);color:var(--brx-text-secondary);text-decoration:none}
+.side a svg{width:18px;height:18px;flex:none}
+.side a[aria-current]{background:var(--brx-accent-soft);color:var(--brx-accent-text);font-weight:600}
+.side a:hover:not([aria-current]){background:var(--brx-surface-sunken)}
+.cbody{padding:var(--sp-5);min-width:0}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-5);flex-wrap:wrap}
+.cbar h3{margin:0;font-size:22px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}
+  .topbar{padding:0 var(--sp-4)}
+  main{padding:var(--sp-5) var(--sp-4) var(--sp-8)}
+  .hero{grid-template-columns:1fr;padding:var(--sp-6) var(--sp-4)}.hero h1{font-size:32px}
+  .console{grid-template-columns:1fr}.side{display:none}
+  .type-row{grid-template-columns:1fr;gap:4px}.t-display{font-size:32px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <strong>BRIXEL 디자인 시스템</strong><span class="badge b-warning">초안</span>
+  <span class="spacer"></span>
+  <div class="seg" role="group" aria-label="테마">
+    <button type="button" data-theme="light" aria-pressed="true">라이트</button>
+    <button type="button" data-theme="dark" aria-pressed="false">다크</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="항목">
+  <a href="#color">1. 색</a><a href="#type">2. 타이포</a><a href="#space">3. 간격·라운드·그림자</a>
+  <a href="#button">4. 버튼</a><a href="#form">5. 입력·폼</a><a href="#card">6. 카드</a>
+  <a href="#badge">7. 배지·칩·라벨</a><a href="#tab">8. 탭</a><a href="#table">9. 표</a>
+  <a href="#metric">10. 지표·진행률</a><a href="#overlay">11. 모달·토스트</a>
+  <a href="#public">12. 예시: 공개 히어로</a><a href="#console">13. 예시: 콘솔</a>
+</nav>
+
+<main>
+<!-- 1. 색 -->
+<section id="color">
+  <div class="sec-h"><h2>1. 색</h2><span class="src">팔레트: 토스 TDS · 역할 구조: 스파르타 stack-semantic</span></div>
+  <p class="lead">강조색은 파랑 하나입니다. 토스 파랑 #3182F6은 흰 글자 대비가 3.71:1이라 채움에는 #1B64DA를 씁니다. 숫자는 각 색 위 글자(또는 바탕 위 글자색)의 WCAG 대비이며, 테마를 바꾸면 다시 계산됩니다.</p>
+  <div class="swatches" id="swatches"></div>
+</section>
+
+<!-- 2. 타이포 -->
+<section id="type">
+  <div class="sec-h"><h2>2. 타이포</h2><span class="src">램프: 토스 · 콘솔 밀도: 스파르타 · 본문 16: 마스터카드</span></div>
+  <p class="lead">Pretendard Variable(jsDelivr CDN). 최소 크기 12px, 공개 본문 16px, 콘솔 본문 14px, 표 13px.</p>
+  <div class="type-row"><code>display 48/700</code><div class="t-display">서버는 켜 두고, 관리는 쉽게</div></div>
+  <div class="type-row"><code>h1 32/700</code><div class="t-h1">디스코드 봇 호스팅</div></div>
+  <div class="type-row"><code>h2 24/700</code><div class="t-h2">요금제 비교</div></div>
+  <div class="type-row"><code>h3 20/700</code><div class="t-h3">디스코드 봇 Lite</div></div>
+  <div class="type-row"><code>title 17/600</code><div class="t-title">테스트 디스코드 봇 호스팅</div></div>
+  <div class="type-row"><code>body-lg 16/400</code><div class="t-body-lg">직접 만든 Node.js·Python 봇을 올리면 24시간 실행됩니다. 콘솔에서 로그와 파일을 확인할 수 있어요.</div></div>
+  <div class="type-row"><code>body 14/400</code><div class="t-body">서버 상세의 환경변수 탭에서 DISCORD_TOKEN을 입력하고 저장하세요.</div></div>
+  <div class="type-row"><code>table 13/400</code><div class="t-table num">DNET-20261112-85DCA497042C · 7,000원 · 2026. 11. 12. 17:17</div></div>
+  <div class="type-row"><code>label 13/600</code><div class="t-label">결제 수단</div></div>
+  <div class="type-row"><code>caption 12/500</code><div class="t-caption" style="color:var(--brx-text-tertiary)">최근 갱신 3분 전</div></div>
+  <div class="type-row"><code>mono 13</code><div style="font:13px var(--mono)">[14:02:11] Logged in as TicketBot#2048</div></div>
+</section>
+
+<!-- 3. 간격 -->
+<section id="space">
+  <div class="sec-h"><h2>3. 간격·라운드·그림자</h2><span class="src">8px 그리드(사용자 원칙) · 라운드 상한: 사용자 원칙 · 그림자: 세 문서 공통</span></div>
+  <p class="lead">레이아웃 간격은 8의 배수만 쓰고, 4·12는 컴포넌트 안쪽에서만 씁니다. 카드에는 그림자를 주지 않고 1px 선으로 구분합니다.</p>
+  <div class="stack" id="spaces"></div>
+  <p class="label">라운드</p>
+  <div class="radii">
+    <div style="border-radius:6px">xs 6<br>배지·체크</div><div style="border-radius:8px">sm 8<br>입력·버튼 S·M</div>
+    <div style="border-radius:12px">md 12<br>버튼 L·XL</div><div style="border-radius:16px">lg 16<br>카드·모달</div>
+    <div style="border-radius:999px">full<br>칩·스위치</div>
+  </div>
+  <p class="label">그림자 (떠 있는 면에만)</p>
+  <div class="shadows">
+    <div style="border:1px solid var(--brx-line)">카드: 선만</div>
+    <div style="box-shadow:var(--shadow-pop)">pop: 드롭다운</div>
+    <div style="box-shadow:var(--shadow-modal)">modal: 모달·토스트</div>
+  </div>
+</section>
+
+<!-- 4. 버튼 -->
+<section id="button">
+  <div class="sec-h"><h2>4. 버튼</h2><span class="src">크기: 토스 S/M/L/XL · 변형: 스파르타 solid/outline + 마스터카드 잉크</span></div>
+  <p class="lead">primary는 화면당 하나. 눌림 scale(.98), 비활성 opacity .4. 터치 기기에서는 높이가 44px 미만이면 늘립니다. 키보드 Tab으로 포커스 링을 확인해 보세요.</p>
+  <p class="label">변형 (M 40px)</p>
+  <div class="row">
+    <button class="btn btn-primary">결제하기</button><button class="btn btn-secondary">취소</button>
+    <button class="btn btn-neutral">견적 보기</button><button class="btn btn-outline">로그 내려받기</button>
+    <button class="btn btn-ghost">전체 보기</button><button class="btn btn-danger">서버 정지</button>
+    <button class="btn btn-primary" disabled>결제하기</button>
+  </div>
+  <p class="label">크기</p>
+  <div class="row">
+    <button class="btn btn-primary btn-s">S 32</button><button class="btn btn-primary">M 40</button>
+    <button class="btn btn-primary btn-l">L 48</button><button class="btn btn-primary btn-xl">XL 56</button>
+  </div>
+</section>
+
+<!-- 5. 폼 -->
+<section id="form">
+  <div class="sec-h"><h2>5. 입력·폼</h2><span class="src">입력: 토스 text-field · 오류 표현: 스파르타(바탕 칠하지 않음)</span></div>
+  <p class="lead">라벨은 항상 보이게 둡니다. 포커스는 테두리 색 + 바깥 링, 오류는 빨간 테두리 + 아래 문구.</p>
+  <div class="cards">
+    <div class="field"><label for="f1">이메일</label><input id="f1" class="input" type="email" placeholder="name@example.com"><span class="help">로그인과 결제 안내에 씁니다.</span></div>
+    <div class="field"><label for="f2">봇 토큰</label><input id="f2" class="input is-error" value="abc" aria-invalid="true" aria-describedby="f2e"><span id="f2e" class="help err">토큰 형식이 맞지 않아요. 디스코드 개발자 포털에서 다시 복사해 주세요.</span></div>
+    <div class="field"><label for="f3">런타임</label><select id="f3" class="select"><option>Node.js 20</option><option>Python 3.12</option></select></div>
+    <div class="field"><span class="label" style="margin:0">옵션</span>
+      <label class="check"><input type="checkbox" checked> 매일 자동 백업</label>
+      <label class="check"><input type="checkbox" class="switch" checked> 크래시 시 자동 재시작</label>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 카드 -->
+<section id="card">
+  <div class="sec-h"><h2>6. 카드</h2><span class="src">토스 카드 + 스파르타 1px 선 · 카드 높이 맞춤, 가격은 아래 고정</span></div>
+  <p class="lead">흰 바탕 + 1px 선 + 16 라운드. 클릭 가능한 카드만 hover 시 선이 진해집니다. 가격은 예시 값입니다(실제 화면은 상품 데이터에서 읽음).</p>
+  <div class="cards">
+    <a class="card" href="#card" style="display:flex;flex-direction:column"><span class="badge b-info" style="align-self:flex-start;margin-bottom:12px">직접 만든 봇</span><h3>디스코드 봇 호스팅</h3><p>Node.js·Python 봇을 24시간 실행합니다.</p><div class="price num" style="margin-top:auto;padding-top:16px">월 1,500원부터</div></a>
+    <a class="card" href="#card" style="display:flex;flex-direction:column"><span class="badge b-neutral" style="align-self:flex-start;margin-bottom:12px">코딩 없이</span><h3>원클릭 봇</h3><p>티켓·인증·임시 음성방 같은 기능을 골라 씁니다.</p><div class="price num" style="margin-top:auto;padding-top:16px">월 2,000원부터</div></a>
+    <div class="card"><h3>안내 카드</h3><p>클릭할 수 없는 카드는 hover 반응이 없습니다. 안쪽 여백 24px, 그림자 없음.</p></div>
+  </div>
+</section>
+
+<!-- 7. 배지 -->
+<section id="badge">
+  <div class="sec-h"><h2>7. 배지·칩·라벨</h2><span class="src">배지: 토스 22px · 상태 색 규칙: 스파르타 · 눈썹 라벨: 마스터카드(대문자 대신 한국어)</span></div>
+  <p class="lead">상태 배지는 점 아이콘을 같이 둬서 색만으로 구분하지 않습니다. 영어 코드(PAID, READY)는 한국어로 바꿉니다.</p>
+  <div class="row">
+    <span class="badge b-success"><svg viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>실행 중</span>
+    <span class="badge b-warning"><svg viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>결제 대기</span>
+    <span class="badge b-danger"><svg viewBox="0 0 8 8"><rect width="8" height="8" rx="1" fill="currentColor"/></svg>정지됨</span>
+    <span class="badge b-info">새 기능</span>
+    <span class="badge b-neutral">Egg #20</span>
+  </div>
+  <p class="label">필터 칩</p>
+  <div class="row" id="chips">
+    <button class="chip" aria-pressed="true">전체 10</button><button class="chip" aria-pressed="false">커뮤니티·관리 3</button>
+    <button class="chip" aria-pressed="false">유틸리티 1</button><button class="chip" aria-pressed="false">게임·마크 4</button>
+  </div>
+  <p class="label">눈썹 라벨</p>
+  <span class="eyebrow">원클릭 봇</span>
+</section>
+
+<!-- 8. 탭 -->
+<section id="tab">
+  <div class="sec-h"><h2>8. 탭</h2><span class="src">밑줄 탭: 토스 tab · 세그먼트: 토스 segmented-control</span></div>
+  <p class="lead">콘솔 서비스 상세 탭은 밑줄형, 2~4개 짧은 선택지는 세그먼트형. 탭이 많으면 가로 스크롤.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" aria-selected="true">개요</button><button class="tab" role="tab" aria-selected="false">콘솔</button>
+    <button class="tab" role="tab" aria-selected="false">파일</button><button class="tab" role="tab" aria-selected="false">환경변수</button>
+    <button class="tab" role="tab" aria-selected="false">백업</button><button class="tab" role="tab" aria-selected="false">원클릭 봇</button>
+    <button class="tab" role="tab" aria-selected="false">결제·연장</button>
+  </div>
+  <p class="label">세그먼트</p>
+  <div class="seg" id="seg2"><button aria-pressed="true">월간</button><button aria-pressed="false">3개월</button><button aria-pressed="false">12개월</button></div>
+</section>
+
+<!-- 9. 표 -->
+<section id="table">
+  <div class="sec-h"><h2>9. 표</h2><span class="src">스파르타 대시보드 행 + 토스 table-row(1px 선, tabular 숫자)</span></div>
+  <p class="lead">머리 회색 바탕, 행 48px(관리자 조밀 모드 40px), 금액은 오른쪽 정렬. 좁은 화면에서는 가로 스크롤(콘솔은 카드 목록으로 전환).</p>
+  <div class="table-wrap">
+    <table class="num">
+      <thead><tr><th>주문</th><th>고객</th><th>상품</th><th class="r">금액</th><th>결제</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td><b>DNET-20261112-85DC</b></td><td>준석</td><td>디스코드 봇 Lite</td><td class="r">7,000원</td><td>신용카드</td><td><span class="badge b-warning">승인 대기</span></td></tr>
+        <tr><td><b>DNET-20261111-5E23</b></td><td>준석</td><td>원클릭 봇</td><td class="r">4,500원</td><td>계좌이체</td><td><span class="badge b-success">결제 완료</span></td></tr>
+        <tr><td><b>DNET-20261025-B7A4</b></td><td>지예림</td><td>디스코드 봇 Lite</td><td class="r">1,500원</td><td>계좌이체</td><td><span class="badge b-danger">환불</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 10. 지표 -->
+<section id="metric">
+  <div class="sec-h"><h2>10. 지표·진행률</h2><span class="src">스파르타 metric card · 토스 progress-bar · 왼쪽 색띠 제거(토스 금지 항목)</span></div>
+  <p class="lead">라벨 13px, 숫자 24px tabular. 지금 콘솔의 왼쪽 굵은 색띠는 없앱니다.</p>
+  <div class="metrics num">
+    <div class="metric"><span>전체 서버</span><b>1</b></div>
+    <div class="metric"><span>실행 중</span><b>1</b></div>
+    <div class="metric"><span>CPU</span><b>12%</b><div class="bar"><i style="width:12%"></i></div></div>
+    <div class="metric"><span>메모리</span><b>98 / 256MB</b><div class="bar"><i style="width:38%"></i></div></div>
+  </div>
+</section>
+
+<!-- 11. 오버레이 -->
+<section id="overlay">
+  <div class="sec-h"><h2>11. 모달·토스트</h2><span class="src">토스 dialog / toast</span></div>
+  <p class="lead">위험한 행동은 확인 모달에서 결과를 문장으로 말합니다. 버튼 라벨은 일어날 일 그대로.</p>
+  <div class="modal-demo">
+    <div class="modal" role="dialog" aria-labelledby="mt">
+      <h3 id="mt">서버를 정지할까요?</h3>
+      <p>봇이 오프라인이 됩니다. 파일과 설정은 그대로 남아요.</p>
+      <div class="row"><button class="btn btn-secondary">취소</button><button class="btn btn-danger">정지</button></div>
+    </div>
+  </div>
+  <p class="label">토스트</p>
+  <div class="toast"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>환경변수를 저장했어요</div>
+</section>
+
+<!-- 12. 공개 히어로 -->
+<section id="public">
+  <div class="sec-h"><h2>12. 예시: 공개 사이트 히어로</h2><span class="src">마스터카드 2단 비대칭 + 눈썹 라벨 · 토스 버튼 · 잉크 보조 버튼</span></div>
+  <p class="lead">공개 사이트는 본문 16px, 섹션 간격 96px. 히어로 행동은 primary + neutral 두 개까지.</p>
+  <div class="hero">
+    <div>
+      <span class="eyebrow">게임 서버 · 디스코드 봇 호스팅</span>
+      <h1>마크 서버 세팅부터<br>봇·웹 맞춤 개발까지</h1>
+      <p>직접 만든 봇을 올리거나, 필요한 기능을 골라 바로 쓰세요. 막히면 견적을 받아 맡길 수 있어요.</p>
+      <div class="row"><a class="btn btn-primary btn-l" href="#public">요금제 보기</a><a class="btn btn-neutral btn-l" href="#public">예상 견적 작성</a></div>
+      <small class="num">봇 호스팅 월 1,500원부터 · 예시 값</small>
+    </div>
+    <div class="term"><span class="g">●</span> my-ticket-bot · 실행 중<br>[14:02:11] Logged in as TicketBot#2048<br>[14:02:12] 슬래시 명령어 12개 등록<br>[14:05:37] 티켓 #128 생성</div>
+  </div>
+</section>
+
+<!-- 13. 콘솔 -->
+<section id="console">
+  <div class="sec-h"><h2>13. 예시: 고객 콘솔</h2><span class="src">스파르타 대시보드(사이드바·상단바) · 토스 밀도 규칙</span></div>
+  <p class="lead">사이드바는 흰 바탕(지금의 검은 사이드바 대신), 활성 항목은 옅은 파랑. 메뉴 이모지는 선형 SVG 아이콘으로 바꿉니다.</p>
+  <div class="console">
+    <nav class="side" aria-label="콘솔 메뉴">
+      <div class="grp">호스팅</div>
+      <a href="#console" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>대시보드</a>
+      <a href="#console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>내 서버</a>
+      <a href="#console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v3M8 8h8a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3Z"/><path d="M9.5 13h.01M14.5 13h.01"/></svg>원클릭 봇</a>
+      <div class="grp">결제</div>
+      <a href="#console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>결제·청구</a>
+    </nav>
+    <div class="cbody">
+      <div class="cbar"><div><span class="eyebrow">내 서버</span><h3>테스트 디스코드 봇 호스팅</h3></div><div class="row"><span class="badge b-success"><svg viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>실행 중</span><button class="btn btn-outline btn-s">재시작</button><button class="btn btn-danger btn-s">정지</button></div></div>
+      <div class="tabs" role="tablist" style="margin-bottom:24px"><button class="tab" aria-selected="true">개요</button><button class="tab" aria-selected="false">콘솔</button><button class="tab" aria-selected="false">파일</button><button class="tab" aria-selected="false">백업</button></div>
+      <div class="metrics num" style="margin-bottom:16px">
+        <div class="metric"><span>CPU</span><b>12%</b><div class="bar"><i style="width:12%"></i></div></div>
+        <div class="metric"><span>메모리</span><b>98MB</b><div class="bar"><i style="width:38%"></i></div></div>
+        <div class="metric"><span>가동 시간</span><b>3일</b></div>
+      </div>
+      <div class="card" style="padding:16px"><div class="t-label" style="margin-bottom:8px">최근 로그</div><div class="term" style="font-size:12px">[14:02:11] Logged in as TicketBot#2048<br>[14:09:02] 티켓 #127 닫힘</div></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+// 대비 계산
+const lum = (hex) => { const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+const ratio = (a,b) => { const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+const v = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim().toUpperCase();
+// [토큰, 설명, 글자색 토큰(이 색 위에 올라가는 글자) 또는 null=이 색이 글자고 바탕은 --brx-bg]
+const SW = [
+  ["--brx-accent","강조 채움","#FFFFFF"],["--brx-accent-hover","강조 hover","#FFFFFF"],["--brx-accent-text","링크·강조 글자",null],
+  ["--brx-accent-soft","선택·정보 바탕","--brx-accent-text"],["--brx-ink","잉크 버튼","--brx-ink-fg"],
+  ["--brx-text","본문",null],["--brx-text-secondary","보조 글자",null],["--brx-text-tertiary","흐린 글자",null],
+  ["--brx-bg","페이지 바탕","--brx-text"],["--brx-bg-subtle","콘솔 바탕","--brx-text-secondary"],["--brx-surface-sunken","입력·표 머리","--brx-text-secondary"],
+  ["--brx-line","헤어라인",null],["--brx-success-soft","성공 배지","--brx-success"],["--brx-warning-soft","경고 배지","--brx-warning"],
+  ["--brx-danger-soft","오류 배지","--brx-danger"],["--brx-danger","위험 버튼",null]
+];
+function paint(){
+  const box=document.getElementById("swatches"); box.innerHTML="";
+  for(const [t,desc,fg] of SW){
+    const bg=v(t), f = fg===null ? null : (fg.startsWith("--")?v(fg):fg);
+    const isText = f===null, base=v("--brx-bg");
+    const r = isText ? ratio(bg,base) : ratio(bg,f);
+    const need = t==="--brx-line" ? null : 4.5;
+    const el=document.createElement("div"); el.className="sw";
+    el.innerHTML=`<i style="background:${isText?base:bg};color:${isText?bg:f};${isText?'border-bottom:1px solid var(--brx-line)':''}">${isText?'가나다 Aa':'글자 Aa'}</i><div><b>${desc}</b><code>${t.replace("--","")}</code><br><code>${bg}</code> · ${need?`<span class="${r>=need?'ok':'bad'}">${r.toFixed(2)}:1</span>`:`<span>${r.toFixed(2)}:1 (선, 기준 없음)</span>`}</div>`;
+    if(t==="--brx-line") el.querySelector("i").style.cssText=`background:${base};border-bottom:3px solid ${bg};color:var(--brx-text-tertiary)`;
+    box.appendChild(el);
+  }
+}
+// 간격
+document.getElementById("spaces").innerHTML=[4,8,12,16,24,32,48,64,96].map((n,i)=>`<div class="space"><code style="width:72px">sp-${i+1} ${n}</code><span style="width:${n*2}px"></span>${[4,12].includes(n)?'<small class="help">컴포넌트 안쪽만</small>':''}</div>`).join("");
+// 테마
+const setTheme=(t)=>{document.documentElement.dataset.siteTheme=t;document.querySelectorAll("[data-theme]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.theme===t));try{localStorage.setItem("brixel-site-theme",t)}catch{}paint();};
+document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+let saved=null;try{saved=localStorage.getItem("brixel-site-theme")}catch{}
+const q=new URLSearchParams(location.search).get("theme");
+setTheme(q||saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+// 칩·탭·세그먼트 토글
+const single=(sel,attr)=>document.querySelectorAll(sel).forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.setAttribute(attr,x===b));}));
+single("#chips,#seg2","aria-pressed");single(".tabs","aria-selected");
+</script>
+</body>
+</html>
