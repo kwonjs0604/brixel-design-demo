@@ -12,6 +12,8 @@
 ## 디자인 시스템 v2 (2026-12-06)
 
 - **규칙 문서:** [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). 값마다 왜 그 숫자인지(로고 측정, 계산식), 부품 20여 개의 위치·구조·크기·상태·문구, 지금 사이트와 다른 점, 고치는 순서가 들어 있습니다.
+- **브랜드 가이드:** [BRAND-GUIDE.md](BRAND-GUIDE.md). 이름, 로고 쓰는 법, 색 비율, 글꼴, 말투와 쓰지 않는 말, 브릭이·도식·캡처 규칙.
+- **홍보물 가이드:** [PROMO-GUIDE.md](PROMO-GUIDE.md). 쇼츠·썸네일·인쇄 A4·디스코드·블로그의 크기와 구성, 만들기 전 확인 목록, UTM, 법적 주의.
 - **눈으로 보는 견본:** [design-system.html](https://kwonjs0604.github.io/brixel-design-demo/design-system.html)
 - **실제 값의 출처:** 사이트 코드 `src/app/tokens.css`(값), `src/app/brx.css`·`console-brx.css`(부품). 이 저장소의 문서는 사이트 `docs/design-system.md`와 같은 내용입니다.
 
