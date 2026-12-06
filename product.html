@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="brixel.css">
 <script src="brixel.js"></script>
 <style>
-.crumb{display:flex;gap:6px;align-items:center;padding:var(--sp-5) 0 0;font-size:13px;color:var(--brx-text-tertiary)}
+.crumb{display:flex;gap:6px;align-items:center;padding:var(--sp-5) 0 0;font-size:14px;color:var(--brx-text-tertiary)}
 .crumb a{color:inherit;text-decoration:none}.crumb a:hover{color:var(--brx-text)}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--sp-7);align-items:start;padding:var(--sp-5) 0 var(--sp-9)}
 .pd-head h1{font-size:36px;line-height:1.25;font-weight:700;letter-spacing:-.02em;margin:var(--sp-3) 0}
@@ -24,9 +24,9 @@
 .spec{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--brx-line);border-radius:var(--r-lg);overflow:hidden}
 .spec div{padding:var(--sp-4) var(--sp-5)}
 .spec div+div{border-left:1px solid var(--brx-line)}
-.spec dt{font-size:13px;color:var(--brx-text-tertiary)}
+.spec dt{font-size:14px;color:var(--brx-text-tertiary)}
 .spec dd{margin:4px 0 0;font-size:22px;font-weight:700}
-.spec dd small{font-size:13px;font-weight:500;color:var(--brx-text-secondary);margin-left:2px}
+.spec dd small{font-size:14px;font-weight:500;color:var(--brx-text-secondary);margin-left:2px}
 
 /* 포함 기능 */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-6);list-style:none;margin:0;padding:0}
@@ -39,7 +39,7 @@
 .compare th:not(:first-child),.compare td:not(:first-child){text-align:right}
 .compare td:first-child{color:var(--brx-text-secondary);white-space:nowrap}
 .compare thead th{font-size:14px;color:var(--brx-text);background:var(--brx-surface)}
-.compare thead th small{display:block;font-weight:500;color:var(--brx-text-tertiary);font-size:12px}
+.compare thead th small{display:block;font-weight:500;color:var(--brx-text-tertiary);font-size:14px}
 .compare .is-current{background:var(--brx-accent-soft)}
 .compare tbody td{font-size:14px}
 
@@ -51,7 +51,7 @@
 .plan:hover{border-color:var(--brx-text-tertiary)}
 .plan input{width:18px;height:18px;margin:0;accent-color:var(--brx-accent)}
 .plan b{display:block;font-size:15px;font-weight:600}
-.plan span{font-size:13px;color:var(--brx-text-tertiary)}
+.plan span{font-size:14px;color:var(--brx-text-tertiary)}
 .plan .p{font-size:15px;font-weight:700;white-space:nowrap}
 .plan:has(input:checked){border-color:var(--brx-accent);background:var(--brx-accent-soft)}
 .plan:has(input:disabled){opacity:.5;cursor:not-allowed}
@@ -60,7 +60,7 @@
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:var(--sp-4) 0;margin-top:var(--sp-2);border-top:1px solid var(--brx-line)}
 .total span{font-size:14px;color:var(--brx-text-secondary)}
 .total b{font-size:24px;font-weight:700}
-.order .notes{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--brx-text-tertiary)}
+.order .notes{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--brx-text-tertiary)}
 .order .notes li{display:flex;gap:8px}
 .order .notes .icon{width:16px;height:16px;margin-top:2px}
 
@@ -82,7 +82,7 @@ details p{padding:0 0 var(--sp-4);font-size:15px;color:var(--brx-text-secondary)
   .spec div:nth-child(n+3){border-top:1px solid var(--brx-line)}
   .feat{grid-template-columns:1fr}
   .mbar{display:flex;position:sticky;bottom:0;z-index:10;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));background:var(--brx-bg);border-top:1px solid var(--brx-line)}
-  .mbar div{flex:1;font-size:13px;color:var(--brx-text-secondary)}
+  .mbar div{flex:1;font-size:14px;color:var(--brx-text-secondary)}
   .mbar b{display:block;font-size:18px;color:var(--brx-text)}
 }
 </style>
@@ -92,7 +92,7 @@ details p{padding:0 0 var(--sp-4);font-size:15px;color:var(--brx-text-secondary)
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="https://dev.js-server.click/brand/brixel-symbol-48.png" alt="" width="28" height="28">BRIXEL</a>
+    <a class="logo" href="index.html"><img src="brand/brixel-symbol-96.png" alt="" width="28" height="28">BRIXEL</a>
     <nav class="gnb" aria-label="주 메뉴">
       <a href="product.html" aria-current="page">봇 호스팅</a><a href="#">원클릭 봇</a><a href="#">서버 세팅</a><a href="#">제작 의뢰</a><a href="#">가이드</a><a href="#">상태</a>
     </nav>
@@ -193,7 +193,7 @@ details p{padding:0 0 var(--sp-4);font-size:15px;color:var(--brx-text-secondary)
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="logo" href="index.html"><img src="https://dev.js-server.click/brand/brixel-symbol-48.png" alt="" width="24" height="24">BRIXEL</a><p style="margin-top:12px;max-width:28em">디스코드 봇 호스팅, 마인크래프트 서버 세팅, 봇·웹 제작.</p></div>
+      <div><a class="logo" href="index.html"><img src="brand/brixel-symbol-96.png" alt="" width="24" height="24">BRIXEL</a><p style="margin-top:12px;max-width:28em">디스코드 봇 호스팅, 마인크래프트 서버 세팅, 봇·웹 제작.</p></div>
       <div><h3>서비스</h3><ul><li><a href="product.html">봇 호스팅</a></li><li><a href="#">원클릭 봇</a></li><li><a href="#">서버 세팅</a></li><li><a href="#">제작 의뢰</a></li></ul></div>
       <div><h3>도움말</h3><ul><li><a href="#">가이드</a></li><li><a href="#">서비스 상태</a></li><li><a href="#">공지사항</a></li><li><a href="#">고객지원</a></li></ul></div>
       <div><h3>무료 도구</h3><ul><li><a href="#">포트 진단</a></li><li><a href="#">임베드 만들기</a></li><li><a href="#">마크 실행 옵션</a></li></ul></div>

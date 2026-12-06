@@ -23,10 +23,10 @@
 .preview-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--brx-line)}
 .preview-stats>div{padding:var(--sp-4) var(--sp-5)}
 .preview-stats>div+div{border-left:1px solid var(--brx-line)}
-.preview-stats span{font-size:12px;color:var(--brx-text-tertiary)}
+.preview-stats span{font-size:14px;color:var(--brx-text-tertiary)}
 .preview-stats b{display:block;font-size:20px;margin:2px 0 8px}
 .preview .term{margin:var(--sp-4);font-size:12.5px}
-.preview-caption{padding:0 var(--sp-5) var(--sp-4);font-size:12px;color:var(--brx-text-tertiary)}
+.preview-caption{padding:0 var(--sp-5) var(--sp-4);font-size:14px;color:var(--brx-text-tertiary)}
 
 /* 고르는 법: 상황별 행 */
 .pick{display:grid;gap:var(--sp-3)}
@@ -36,7 +36,7 @@
 .pick h3{font-size:20px;font-weight:700;margin-top:2px}
 .pick p{font-size:15px;color:var(--brx-text-secondary);margin-top:4px}
 .pick .price{font-size:17px;font-weight:700;text-align:right;white-space:nowrap}
-.pick .price small{display:block;font-size:12px;font-weight:500;color:var(--brx-text-tertiary)}
+.pick .price small{display:block;font-size:14px;font-weight:500;color:var(--brx-text-tertiary)}
 .pick .go{color:var(--brx-text-tertiary)}
 
 /* 전체 서비스: 2열 목록 */
@@ -46,14 +46,14 @@
 .svc h3{font-size:16px;font-weight:600}
 .svc p{font-size:14px;color:var(--brx-text-secondary);margin-top:2px}
 .svc span{font-size:15px;font-weight:600;white-space:nowrap}
-.svc .cat{grid-column:1/-1;margin:var(--sp-5) 0 0;font-size:13px;font-weight:600;color:var(--brx-text-tertiary)}
+.svc .cat{grid-column:1/-1;margin:var(--sp-5) 0 0;font-size:14px;font-weight:600;color:var(--brx-text-tertiary)}
 .svc .cat:first-child{margin-top:0}
 
 /* 이용 절차: 번호 타임라인 */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-5);counter-reset:s;list-style:none;margin:0;padding:0}
 .steps li{position:relative;padding-top:var(--sp-6);border-top:2px solid var(--brx-line)}
 .steps li:first-child{border-top-color:var(--brx-accent)}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:0;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brx-bg);border:2px solid var(--brx-line-strong);font-size:12px;font-weight:700;color:var(--brx-text-secondary)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:0;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brx-bg);border:2px solid var(--brx-line-strong);font-size:14px;font-weight:700;color:var(--brx-text-secondary)}
 .steps li:first-child::before{border-color:var(--brx-accent);color:var(--brx-accent-text)}
 .steps h3{font-size:17px;font-weight:600}
 .steps p{font-size:14px;color:var(--brx-text-secondary);margin-top:4px}
@@ -95,7 +95,7 @@ details p{padding:0 0 var(--sp-4);font-size:15px;color:var(--brx-text-secondary)
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="https://dev.js-server.click/brand/brixel-symbol-48.png" alt="" width="28" height="28">BRIXEL</a>
+    <a class="logo" href="index.html"><img src="brand/brixel-symbol-96.png" alt="" width="28" height="28">BRIXEL</a>
     <nav class="gnb" aria-label="주 메뉴">
       <a href="product.html">봇 호스팅</a><a href="#">원클릭 봇</a><a href="#">서버 세팅</a><a href="#">제작 의뢰</a><a href="#">가이드</a><a href="#">상태</a>
     </nav>
@@ -217,7 +217,7 @@ details p{padding:0 0 var(--sp-4);font-size:15px;color:var(--brx-text-secondary)
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="logo" href="index.html"><img src="https://dev.js-server.click/brand/brixel-symbol-48.png" alt="" width="24" height="24">BRIXEL</a><p style="margin-top:12px;max-width:28em">디스코드 봇 호스팅, 마인크래프트 서버 세팅, 봇·웹 제작.</p></div>
+      <div><a class="logo" href="index.html"><img src="brand/brixel-symbol-96.png" alt="" width="24" height="24">BRIXEL</a><p style="margin-top:12px;max-width:28em">디스코드 봇 호스팅, 마인크래프트 서버 세팅, 봇·웹 제작.</p></div>
       <div><h3>서비스</h3><ul><li><a href="product.html">봇 호스팅</a></li><li><a href="#">원클릭 봇</a></li><li><a href="#">서버 세팅</a></li><li><a href="#">제작 의뢰</a></li></ul></div>
       <div><h3>도움말</h3><ul><li><a href="#">가이드</a></li><li><a href="#">서비스 상태</a></li><li><a href="#">공지사항</a></li><li><a href="#">고객지원</a></li></ul></div>
       <div><h3>무료 도구</h3><ul><li><a href="#">포트 진단</a></li><li><a href="#">임베드 만들기</a></li><li><a href="#">마크 실행 옵션</a></li></ul></div>
