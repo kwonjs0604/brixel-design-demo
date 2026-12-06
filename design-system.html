@@ -38,6 +38,7 @@
   --dur-fast:120ms;--dur:200ms;--dur-base:200ms;--dur-slow:320ms;--dur-reveal:520ms;--stagger:60ms;
   --ease:cubic-bezier(.22,.61,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-spring:cubic-bezier(.34,1.4,.64,1);
   --move-sm:8px;--move-md:16px;--move-lg:24px;--press:.97;
+  --z-sticky:100;--z-float:200;--z-pop:300;--z-modal:400;--z-toast:500;
   color-scheme:light;
 }
 /* ── 다크 ── */
@@ -63,7 +64,7 @@ body{margin:0;background:var(--brx-bg);color:var(--brx-text);font:400 16px/1.6 v
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* 페이지 틀 */
-.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--sp-4);height:64px;padding:0 var(--sp-5);background:var(--brx-bg);border-bottom:1px solid var(--brx-line)}
+.topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--sp-4);height:64px;padding:0 var(--sp-5);background:var(--brx-bg);border-bottom:1px solid var(--brx-line)}
 .topbar strong{font-size:16px;white-space:nowrap}
 .topbar .seg button{white-space:nowrap}
 .topbar .spacer{flex:1}
@@ -310,8 +311,22 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 @keyframes mv-halo{0%{opacity:.45;transform:scale(1)}70%,100%{opacity:0;transform:scale(3)}}
 /* 홍보물 */
 .fmt td{white-space:normal}
+/* 차트 */
+.chart{display:grid;gap:8px;max-width:520px}
+.chart div{display:grid;grid-template-columns:56px 1fr 32px;align-items:center;gap:12px;font-size:14px}
+.chart span{color:var(--brx-text-secondary)}.chart b{text-align:right}
+.chart i{display:block;height:16px;border-radius:4px}
+/* 레이어 */
+.layers{display:grid;gap:6px;max-width:420px}
+.layers div{height:36px;display:flex;align-items:center;padding:0 12px;border-radius:var(--r-sm);font-size:14px;border:1px solid var(--brx-line);background:color-mix(in srgb,var(--brx-accent) calc(var(--l) * 8%),var(--brx-surface));color:var(--brx-text)}
+/* 반응형 */
+.bp-bar{position:relative;height:40px;border-radius:var(--r-sm);background:linear-gradient(90deg,var(--brx-surface-sunken) 0 21.4%,var(--brx-bg-subtle) 21.4% 57.1%,var(--brx-surface-sunken) 57.1% 78.6%,var(--brx-bg-subtle) 78.6%);border:1px solid var(--brx-line)}
+.bp-bar span{position:absolute;top:0;bottom:0;border-left:2px solid var(--brx-text-tertiary);padding-left:6px;font-size:14px;font-weight:600;display:flex;align-items:center}
+.bp-now{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:2px;background:var(--brx-accent);transition:left var(--dur-slow) var(--ease-out)}
+.bp-legend{display:flex;justify-content:space-between;font-size:14px;color:var(--brx-text-tertiary);margin-top:4px}.bp-legend em{font-style:normal}
+.focus-demo{outline:2px solid var(--brx-focus);outline-offset:2px}
 
-@media (max-width:900px){
+@media (max-width:960px){
   .layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}
   .topbar{padding:0 var(--sp-4)}
   main{padding:var(--sp-5) var(--sp-4) var(--sp-8)}
@@ -321,7 +336,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
   .logo-grid,.art-grid,.voice,.mv-grid{grid-template-columns:minmax(0,1fr)}
   .hero h1{line-height:40px}
 }
-@media (max-width:600px){
+@media (max-width:560px){
   .topbar{gap:var(--sp-3)}.topbar strong,.topbar .badge{display:none}
   .rules{grid-template-columns:minmax(0,1fr)}
   .logo-tile.big .brx-logo{font-size:24px;gap:10px}.logo-tile.big .brx-logo img{height:40px}
@@ -332,7 +347,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 </head>
 <body>
 <header class="topbar">
-  <a class="brx-logo" href="index.html"><img src="brand/brixel-symbol-96.png" alt="" width="24" height="28">BRIXEL</a><strong>디자인 시스템</strong><span class="badge b-info">2026-12-06 기준</span>
+  <a class="brx-logo" href="index.html"><img src="brand/brixel-symbol-96.png" alt="" width="24" height="28">BRIXEL</a><strong>디자인 시스템</strong><span class="badge b-info">v2.2 · 2026-12-06</span>
   <span class="spacer"></span>
   <div class="seg" role="group" aria-label="테마">
     <button type="button" data-theme="light" aria-pressed="true">라이트</button>
@@ -342,19 +357,25 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <div class="layout">
 <nav class="toc" aria-label="항목">
-  <a href="#rules">기준: 로고와 계산식</a><a href="#logo">0. 로고</a><a href="#brand">1. 브랜드·말투</a><a href="#color">2. 색</a><a href="#type">3. 타이포</a><a href="#space">4. 간격·라운드·그림자</a><a href="#motion">5. 움직임</a>
-  <a href="#button">6. 버튼</a><a href="#form">7. 입력·폼</a><a href="#card">8. 카드</a>
-  <a href="#badge">9. 배지·칩·라벨</a><a href="#tab">10. 탭</a><a href="#table">11. 표</a>
-  <a href="#metric">12. 지표·진행률</a><a href="#overlay">13. 모달·토스트</a>
-  <a href="#public">14. 예시: 공개 히어로</a><a href="#console">15. 예시: 콘솔</a>
-  <a href="#price">16. 상품 상태·가격표</a><a href="#art">17. 일러스트·도식</a>
-  <a href="#promo">18. 홍보물·디스코드</a><a href="#log">19. 변경 기록·남은 일</a>
+  <a href="#rules">기준: 로고와 계산식</a><a href="#logo">0. 로고</a><a href="#brand">1. 브랜드·말투</a><a href="#color">2. 색</a><a href="#type">3. 타이포</a><a href="#space">4. 간격·라운드·그림자·레이어</a><a href="#motion">5. 움직임</a><a href="#responsive">6. 반응형</a><a href="#a11y">7. 접근성·다크 모드</a>
+  <a href="#button">8. 버튼</a><a href="#form">9. 입력·폼</a><a href="#card">10. 카드</a>
+  <a href="#badge">11. 배지·칩·라벨</a><a href="#tab">12. 탭</a><a href="#table">13. 표</a>
+  <a href="#metric">14. 지표·진행률</a><a href="#overlay">15. 모달·토스트</a>
+  <a href="#public">16. 예시: 공개 히어로</a><a href="#console">17. 예시: 콘솔</a>
+  <a href="#price">18. 상품 상태·가격표</a><a href="#art">19. 일러스트·도식</a>
+  <a href="#promo">20. 홍보물·디스코드</a><a href="#log">21. 변경 기록·남은 일</a>
 </nav>
 
 <main>
 <!-- 기준 -->
 <section id="rules">
   <div class="sec-h"><h2>기준: 로고에서 잰 것과 계산식</h2><span class="src">사이트 docs/design-system.md 1·2장과 같은 내용</span></div>
+  <p class="lead">BRIXEL 화면과 홍보물을 만드는 기준입니다. 이 페이지는 눈으로 보는 견본이고, 규칙과 근거는 아래 세 문서에 있습니다.</p>
+  <div class="cards" style="margin-bottom:24px">
+    <a class="card" href="https://github.com/kwonjs0604/brixel-design-demo/blob/main/DESIGN-SYSTEM.md"><h3>디자인 시스템</h3><p>값마다 왜 그 숫자인지, 부품 20여 개 규격, 반응형·접근성·다크 모드</p></a>
+    <a class="card" href="https://github.com/kwonjs0604/brixel-design-demo/blob/main/BRAND-GUIDE.md"><h3>브랜드 가이드</h3><p>이름, 로고 쓰는 법, 색 비율, 말투, 그림·움직임 성격</p></a>
+    <a class="card" href="https://github.com/kwonjs0604/brixel-design-demo/blob/main/PROMO-GUIDE.md"><h3>홍보물 가이드</h3><p>쇼츠·썸네일·A4·디스코드 규격, 만들기 전 확인 목록</p></a>
+  </div>
   <p class="lead">자세한 규칙·부품 규격·사이트 점검 결과는 <a href="https://github.com/kwonjs0604/brixel-design-demo/blob/main/DESIGN-SYSTEM.md">DESIGN-SYSTEM.md</a>에 있습니다. 모든 값은 로고 측정과 아래 식에서 나옵니다. 값은 사이트 <code>src/app/tokens.css</code> 한 곳에 있고, 새 화면은 <code>brx-</code> 부품과 토큰만 씁니다.</p>
   <div class="table-wrap"><table class="num"><thead><tr><th>로고 면</th><th>색(중앙값)</th><th class="r">면적</th><th class="r">색상각</th><th>쓰는 곳</th></tr></thead><tbody>
     <tr><td><span class="sq" style="background:#79D3FB"></span>하늘</td><td><code>#79D3FB</code></td><td class="r">26.9%</td><td class="r">198°</td><td>그림·도식·차트</td></tr>
@@ -451,6 +472,14 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
   <div class="row" style="margin-bottom:24px"><span class="badge b-neutral"><span class="sq" style="background:var(--brand-sky);margin:0"></span>brand-sky #79D3FB</span><span class="badge b-neutral"><span class="sq" style="background:var(--brand-azure);margin:0"></span>brand-azure #0995F7</span><span class="badge b-neutral"><span class="sq" style="background:var(--brand-blue);margin:0"></span>brand-blue #026DE2</span><span class="badge b-neutral"><span class="sq" style="background:var(--brand-deep);margin:0"></span>brand-deep #0042C0</span></div>
   <p class="label" style="margin-top:0">역할 색</p>
   <div class="swatches" id="swatches"></div>
+  <p class="label">차트 색 순서 (로고 면 색, 진한 것부터)</p>
+  <div class="chart num" role="img" aria-label="차트 색 예시: 1월 deep 72, 2월 blue 58, 3월 azure 41, 4월 sky 26">
+    <div><span>deep</span><i style="width:72%;background:var(--brand-deep)"></i><b>72</b></div>
+    <div><span>blue</span><i style="width:58%;background:var(--brand-blue)"></i><b>58</b></div>
+    <div><span>azure</span><i style="width:41%;background:var(--brand-azure)"></i><b>41</b></div>
+    <div><span>sky</span><i style="width:26%;background:var(--brand-sky)"></i><b>26</b></div>
+  </div>
+  <p class="help">계열은 4개까지. azure·sky는 글자에 쓰지 않고, 막대 옆에 숫자를 글자로 붙여 색만으로 구분하지 않습니다.</p>
 </section>
 
 <!-- 2. 타이포 -->
@@ -471,7 +500,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 3. 간격 -->
 <section id="space">
-  <div class="sec-h"><h2>4. 간격·라운드·그림자</h2><span class="src">4px 단위, 레이아웃은 8의 배수 · 컨트롤 라운드 = 높이 × 18% · 컨테이너 라운드 = 여백 × 2/3</span></div>
+  <div class="sec-h"><h2>4. 간격·라운드·그림자·레이어</h2><span class="src">4px 단위, 레이아웃은 8의 배수 · 컨트롤 라운드 = 높이 × 18% · 컨테이너 라운드 = 여백 × 2/3</span></div>
   <p class="lead">레이아웃 간격은 8의 배수만 쓰고, 4·12는 컴포넌트 안쪽에서만 씁니다. 카드에는 그림자를 주지 않고 1px 선으로 구분합니다. 그림자는 화면 위에 떠 있는 것(드롭다운·토스트·모달)에만 씁니다.</p>
   <div class="stack" id="spaces"></div>
   <p class="label">라운드</p>
@@ -485,6 +514,10 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
     <div style="border:1px solid var(--brx-line)">카드: 선만</div>
     <div style="box-shadow:var(--shadow-pop)">pop: 드롭다운</div>
     <div style="box-shadow:var(--shadow-modal)">modal: 모달·토스트</div>
+  </div>
+  <p class="label">레이어 (z-index, 100씩 띄움)</p>
+  <div class="layers">
+    <div style="--l:5">500 토스트</div><div style="--l:4">400 모달·시트</div><div style="--l:3">300 드롭다운·메뉴</div><div style="--l:2">200 상담 버튼·쿠키 띠</div><div style="--l:1">100 붙는 머리글</div><div style="--l:0">0 본문</div>
   </div>
 </section>
 
@@ -530,9 +563,69 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
   </ul>
 </section>
 
-<!-- 6. 버튼 -->
+<!-- 6. 반응형 -->
+<section id="responsive">
+  <div class="sec-h"><h2>6. 반응형</h2><span class="src">기준 폭 = 내용 최소 폭 × 단 수 + 간격 + 좌우 여백 · 전체: <a href="https://github.com/kwonjs0604/brixel-design-demo/blob/main/DESIGN-SYSTEM.md">DESIGN-SYSTEM.md 4장</a></span></div>
+  <p class="lead">기준 폭은 세 개뿐입니다. 아무 숫자나 쓰지 않고, 카드와 글 단이 몇 개까지 들어가는지로 계산합니다. 창 크기를 바꿔 보면 아래 표시가 따라 움직입니다.</p>
+  <div class="bp" aria-hidden="true">
+    <div class="bp-bar"><i class="bp-now" id="bp-now"></i><span style="left:calc((560 - 320) / 1120 * 100%)">560</span><span style="left:calc((960 - 320) / 1120 * 100%)">960</span><span style="left:calc((1200 - 320) / 1120 * 100%)">1200</span></div>
+    <div class="bp-legend"><em>320</em><em>1440</em></div>
+  </div>
+  <p class="help" id="bp-text" style="margin:8px 0 24px"></p>
+  <div class="table-wrap"><table class="num say"><thead><tr><th>기준</th><th>식</th><th class="r">폭</th></tr></thead><tbody>
+    <tr><td style="color:inherit">한 단 → 두 단</td><td>카드 최소 256 × 2 + 간격 16 + 좌우 16 × 2</td><td class="r"><b>560</b></td></tr>
+    <tr><td style="color:inherit">두 단 → 옆 배치·세 단</td><td>글 단 최소 432 × 2 + 간격 48 + 좌우 24 × 2</td><td class="r"><b>960</b></td></tr>
+    <tr><td style="color:inherit">최대 폭</td><td>세 단 카드 368 × 3 + 간격 24 × 2 + 좌우 24 × 2</td><td class="r"><b>1200</b></td></tr>
+  </tbody></table></div>
+  <p class="label">폭마다 바뀌는 것</p>
+  <div class="table-wrap"><table class="say"><thead><tr><th></th><th>961 이상</th><th>561~960</th><th>560 이하</th></tr></thead><tbody>
+    <tr><td style="color:inherit">카드 그리드</td><td>3단</td><td>2단</td><td>1단</td></tr>
+    <tr><td style="color:inherit">머리글 메뉴</td><td>펼침</td><td>메뉴 버튼 → 패널</td><td>패널</td></tr>
+    <tr><td style="color:inherit">콘솔 사이드바</td><td>240</td><td>상단바 + 서랍</td><td>상단바 + 서랍</td></tr>
+    <tr><td style="color:inherit">좌우 여백 · 구역 간격</td><td>24 · 96</td><td>24 · 96</td><td>16 · 64</td></tr>
+    <tr><td style="color:inherit">제목</td><td>48 / 32 / 24</td><td>48 / 32 / 24</td><td>32 / 28 / 20</td></tr>
+    <tr><td style="color:inherit">표 · 모달</td><td>표 · 가운데</td><td>가로 스크롤 · 가운데</td><td>카드 목록 · 아래 시트</td></tr>
+  </tbody></table></div>
+  <ul class="rules">
+    <li>터치 기기(<code>pointer: coarse</code>)는 누르는 영역 44</li>
+    <li>올림 효과는 마우스 기기(<code>hover: hover</code>)에서만</li>
+    <li>가로 스크롤은 표와 탭 줄 안에서만</li>
+    <li>확인 폭: 360 · 390 · 768 · 1024 · 1280 · 1440</li>
+    <li class="no">기준 폭 말고 다른 숫자의 미디어 쿼리</li>
+    <li class="no">글자를 <code>vw</code>로 키우기</li>
+  </ul>
+</section>
+
+<!-- 7. 접근성·다크 모드 -->
+<section id="a11y">
+  <div class="sec-h"><h2>7. 접근성·다크 모드</h2><span class="src">목표 WCAG 2.2 AA · 전체: <a href="https://github.com/kwonjs0604/brixel-design-demo/blob/main/DESIGN-SYSTEM.md">DESIGN-SYSTEM.md 7·8장</a></span></div>
+  <p class="lead">키보드 Tab으로 이 페이지를 돌아다녀 보세요. 모든 버튼·링크·입력에 파란 포커스 링이 보여야 합니다. 위 오른쪽 라이트·다크를 바꾸면 2번 색 견본의 대비 숫자가 다시 계산됩니다.</p>
+  <div class="mv-grid">
+    <div class="mv-box"><h3>접근성</h3>
+      <ul class="rules" style="grid-template-columns:minmax(0,1fr);margin:0">
+        <li>글자 대비 4.5:1, 테두리·아이콘 3:1</li>
+        <li>포커스 링 2px + 2px 띄움, 항상 보임</li>
+        <li>모달은 안에서만 Tab, Esc로 닫고 연 버튼으로 돌아감</li>
+        <li>입력은 <code>label</code>, 오류는 <code>aria-describedby</code>로 연결</li>
+        <li>상태는 점 모양 + 글자, 차트는 라벨</li>
+        <li>200% 확대에서도 깨지지 않게</li>
+      </ul>
+      <p style="margin:16px 0 0"><button class="btn btn-primary btn-s focus-demo" type="button">포커스 링 예시</button></p></div>
+    <div class="mv-box"><h3>다크 모드</h3>
+      <ul class="rules" style="grid-template-columns:minmax(0,1fr);margin:0">
+        <li>역할 토큰 값만 바꿈, 부품에 다크 전용 색 없음</li>
+        <li>바탕 #17171C, 카드 #202027 (밝기로 층을 나눔)</li>
+        <li>링크 글자 #64A8FF, 채운 버튼은 두 테마 모두 #1B64DA</li>
+        <li>그림자는 검정 40~55%로 진하게</li>
+        <li>로고는 글자만 흰색, 워드마크 PNG는 쓰지 않음</li>
+        <li>처음엔 기기 설정을 따르고, 고르면 기억</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 8. 버튼 -->
 <section id="button">
-  <div class="sec-h"><h2>6. 버튼</h2><span class="src">M 44 = 터치 최소 · S = M × 0.75 · L = M × 1.25 · 좌우 여백 = 높이 × 0.4</span></div>
+  <div class="sec-h"><h2>8. 버튼</h2><span class="src">M 44 = 터치 최소 · S = M × 0.75 · L = M × 1.25 · 좌우 여백 = 높이 × 0.4</span></div>
   <p class="lead">primary는 화면당 하나. 마우스를 올리면 1px 뜨고, 누르면 0.97배, 비활성은 투명도 .4. 터치 기기에서 S(32)는 누르는 영역을 44로 늘립니다. 키보드 Tab으로 포커스 링을 확인해 보세요.</p>
   <p class="label">변형 (M 44px)</p>
   <div class="row">
@@ -549,7 +642,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 5. 폼 -->
 <section id="form">
-  <div class="sec-h"><h2>7. 입력·폼</h2><span class="src">높이 44 = 줄높이 24 + 위아래 10 · 글자 16 (iOS 확대 방지)</span></div>
+  <div class="sec-h"><h2>9. 입력·폼</h2><span class="src">높이 44 = 줄높이 24 + 위아래 10 · 글자 16 (iOS 확대 방지)</span></div>
   <p class="lead">라벨은 항상 보이게 둡니다(placeholder는 예시만). 포커스는 테두리 색 + 바깥 3px 링, 오류는 빨간 테두리 + 아래 문구로 고치는 방법까지. 라벨과 칸 사이 6, 필드끼리 24. 스위치는 바로 적용되는 설정에만 씁니다.</p>
   <div class="cards">
     <div class="field"><label for="f1">이메일</label><input id="f1" class="input" type="email" placeholder="name@example.com"><span class="help">로그인과 결제 안내에 씁니다.</span></div>
@@ -564,7 +657,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 6. 카드 -->
 <section id="card">
-  <div class="sec-h"><h2>8. 카드</h2><span class="src">라운드 16 = 여백 24 × 2/3 · 그림자 없음 (로고 조각처럼 틈과 선으로 나눔)</span></div>
+  <div class="sec-h"><h2>10. 카드</h2><span class="src">라운드 16 = 여백 24 × 2/3 · 그림자 없음 (로고 조각처럼 틈과 선으로 나눔)</span></div>
   <p class="lead">흰 바탕 + 1px 선 + 16 라운드. 눌리는 카드만 마우스를 올리면 선이 진해지고 2px 뜹니다. 가격은 예시 값입니다(실제 화면은 상품 데이터에서 읽음).</p>
   <div class="cards">
     <a class="card" href="#card" style="display:flex;flex-direction:column"><span class="badge b-info" style="align-self:flex-start;margin-bottom:12px">직접 만든 봇</span><h3>디스코드 봇 호스팅</h3><p>Node.js·Python 봇을 24시간 실행합니다.</p><div class="price num" style="margin-top:auto;padding-top:16px">월 1,500원부터</div></a>
@@ -575,7 +668,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 7. 배지 -->
 <section id="badge">
-  <div class="sec-h"><h2>9. 배지·칩·라벨</h2><span class="src">배지 높이 24 = 줄높이 20 + 2 × 2 · 칩 36 (터치 영역 44)</span></div>
+  <div class="sec-h"><h2>11. 배지·칩·라벨</h2><span class="src">배지 높이 24 = 줄높이 20 + 2 × 2 · 칩 36 (터치 영역 44)</span></div>
   <p class="lead">상태 배지는 점 아이콘을 같이 둬서 색만으로 구분하지 않습니다. 영어 코드(PAID, READY)는 한국어로 바꿉니다.</p>
   <div class="row">
     <span class="badge b-success"><svg viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>실행 중</span>
@@ -595,7 +688,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 8. 탭 -->
 <section id="tab">
-  <div class="sec-h"><h2>10. 탭</h2><span class="src">밑줄 탭 높이 48 · 세그먼트 트랙 라운드 12 = 버튼 라운드 8 + 안쪽 여백 4</span></div>
+  <div class="sec-h"><h2>12. 탭</h2><span class="src">밑줄 탭 높이 48 · 세그먼트 트랙 라운드 12 = 버튼 라운드 8 + 안쪽 여백 4</span></div>
   <p class="lead">콘솔 서비스 상세 탭은 밑줄형, 2~4개 짧은 선택지는 세그먼트형. 탭이 많으면 가로 스크롤.</p>
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" aria-selected="true">개요</button><button class="tab" role="tab" aria-selected="false">콘솔</button>
@@ -609,15 +702,15 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 9. 표 -->
 <section id="table">
-  <div class="sec-h"><h2>11. 표</h2><span class="src">행 48 (관리자 촘촘 40) · 글자 14 · 숫자 tabular, 오른쪽 정렬</span></div>
+  <div class="sec-h"><h2>13. 표</h2><span class="src">행 48 (관리자 촘촘 40) · 글자 14 · 숫자 tabular, 오른쪽 정렬</span></div>
   <p class="lead">머리 회색 바탕, 행 48px(관리자 조밀 모드 40px), 금액은 오른쪽 정렬. 좁은 화면에서는 가로 스크롤(콘솔은 카드 목록으로 전환).</p>
   <div class="table-wrap">
     <table class="num">
       <thead><tr><th>주문</th><th>고객</th><th>상품</th><th class="r">금액</th><th>결제</th><th>상태</th></tr></thead>
       <tbody>
-        <tr><td><b>DNET-20261112-85DC</b></td><td>준석</td><td>디스코드 봇 Lite</td><td class="r">7,000원</td><td>신용카드</td><td><span class="badge b-warning">승인 대기</span></td></tr>
-        <tr><td><b>DNET-20261111-5E23</b></td><td>준석</td><td>원클릭 봇</td><td class="r">4,500원</td><td>계좌이체</td><td><span class="badge b-success">결제 완료</span></td></tr>
-        <tr><td><b>DNET-20261025-B7A4</b></td><td>지예림</td><td>디스코드 봇 Lite</td><td class="r">1,500원</td><td>계좌이체</td><td><span class="badge b-danger">환불</span></td></tr>
+        <tr><td><b>BRX-20261201-A1</b></td><td>김하늘</td><td>디스코드 봇 Lite</td><td class="r">7,000원</td><td>신용카드</td><td><span class="badge b-warning">승인 대기</span></td></tr>
+        <tr><td><b>BRX-20261201-A2</b></td><td>김하늘</td><td>원클릭 봇</td><td class="r">4,500원</td><td>계좌이체</td><td><span class="badge b-success">결제 완료</span></td></tr>
+        <tr><td><b>BRX-20261130-B7</b></td><td>이도윤</td><td>디스코드 봇 Lite</td><td class="r">1,500원</td><td>계좌이체</td><td><span class="badge b-danger">환불</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -625,7 +718,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 10. 지표 -->
 <section id="metric">
-  <div class="sec-h"><h2>12. 지표·진행률</h2><span class="src">숫자 28/36 tabular · 진행바 8 · 왼쪽 색띠 없음</span></div>
+  <div class="sec-h"><h2>14. 지표·진행률</h2><span class="src">숫자 28/36 tabular · 진행바 8 · 왼쪽 색띠 없음</span></div>
   <p class="lead">라벨 14px, 숫자 28px tabular, 진행바 8px(위험 구간은 빨강). 왼쪽 굵은 색띠는 쓰지 않습니다.</p>
   <div class="metrics num">
     <div class="metric"><span>전체 서버</span><b>1</b></div>
@@ -637,7 +730,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 11. 오버레이 -->
 <section id="overlay">
-  <div class="sec-h"><h2>13. 모달·토스트</h2><span class="src">모달 폭 최대 440 · 안쪽 24 · 라운드 16 · 제목 h3 20/28</span></div>
+  <div class="sec-h"><h2>15. 모달·토스트</h2><span class="src">모달 폭 최대 440 · 안쪽 24 · 라운드 16 · 제목 h3 20/28</span></div>
   <p class="lead">위험한 행동은 확인 모달에서 결과를 문장으로 말합니다. 버튼 라벨은 일어날 일 그대로. 600px 아래에서는 아래에서 올라오는 시트로 바뀝니다. 토스트는 잉크 바탕, 아래 가운데, 4초.</p>
   <div class="modal-demo">
     <div class="modal" role="dialog" aria-labelledby="mt">
@@ -652,7 +745,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 12. 공개 히어로 -->
 <section id="public">
-  <div class="sec-h"><h2>14. 예시: 공개 사이트 히어로</h2><span class="src">제목 display 48/60 (모바일 32/40) · 버튼 L 56 · 구역 간격 96</span></div>
+  <div class="sec-h"><h2>16. 예시: 공개 사이트 히어로</h2><span class="src">제목 display 48/60 (모바일 32/40) · 버튼 L 56 · 구역 간격 96</span></div>
   <p class="lead">공개 사이트는 본문 16px, 섹션 간격 96px. 히어로 행동은 primary + neutral 두 개까지.</p>
   <div class="hero">
     <div>
@@ -668,7 +761,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 13. 콘솔 -->
 <section id="console">
-  <div class="sec-h"><h2>15. 예시: 고객 콘솔</h2><span class="src">사이드바 240 · 항목 40 (터치 44) · 본문 14 · 바탕 bg-subtle + 흰 카드</span></div>
+  <div class="sec-h"><h2>17. 예시: 고객 콘솔</h2><span class="src">사이드바 240 · 항목 40 (터치 44) · 본문 14 · 바탕 bg-subtle + 흰 카드</span></div>
   <p class="lead">사이드바는 흰 바탕, 활성 항목은 옅은 파랑, 아이콘은 선형 SVG. 메뉴는 서버 → 결제 → 구매한 프로그램 → 지원 순서이고, 원클릭 봇은 따로 메뉴 없이 서버 목록에서 관리합니다(2026-12 사이트와 같음).</p>
   <div class="console">
     <nav class="side" aria-label="콘솔 메뉴">
@@ -699,8 +792,8 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 14. 상품 상태·가격표 -->
 <section id="price">
-  <div class="sec-h"><h2>16. 상품 상태·가격표</h2><span class="src">2026-12 홍보지·상품 페이지에서 정리</span></div>
-  <p class="lead">상품 판매 상태는 다섯 가지만 씁니다. 웹·콘솔에서는 9번 배지로, 인쇄물·홍보 이미지에서는 네모 + 굵은 글자로 씁니다. 색은 상태 토큰 그대로입니다.</p>
+  <div class="sec-h"><h2>18. 상품 상태·가격표</h2><span class="src">2026-12 홍보지·상품 페이지에서 정리</span></div>
+  <p class="lead">상품 판매 상태는 다섯 가지만 씁니다. 웹·콘솔에서는 11번 배지로, 인쇄물·홍보 이미지에서는 네모 + 굵은 글자로 씁니다. 색은 상태 토큰 그대로입니다.</p>
   <div class="row" style="gap:24px">
     <span class="state s-sale"><i></i>판매 중</span><span class="state s-pre"><i></i>사전 예약</span><span class="state s-new"><i></i>출시 예정</span><span class="state s-prep"><i></i>준비 중</span><span class="state s-out"><i></i>품절</span>
   </div>
@@ -727,7 +820,7 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 15. 일러스트·도식 -->
 <section id="art">
-  <div class="sec-h"><h2>17. 일러스트·도식</h2><span class="src">사이트 public/brand/brick/</span></div>
+  <div class="sec-h"><h2>19. 일러스트·도식</h2><span class="src">사이트 public/brand/brick/</span></div>
   <p class="lead">그림은 두 종류입니다. AI 도우미 캐릭터 <b>브릭이</b>가 나오는 3D 그림, 그리고 순서·구성을 설명하는 평면 도식입니다. 화면 장식으로는 쓰지 않고, 안내·가이드·빈 화면의 머리 그림으로만 씁니다.</p>
   <div class="art-grid">
     <figure><img src="brand/brick/brick-welcome-v1.webp" alt="손을 흔드는 브릭이와 노트북, 서버" loading="lazy" width="1440" height="810"><figcaption>brick-welcome-v1: 첫 화면·환영</figcaption></figure>
@@ -747,11 +840,11 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 16. 홍보물·디스코드 -->
 <section id="promo">
-  <div class="sec-h"><h2>18. 홍보물·디스코드</h2><span class="src">A4 홍보지(2026-12)·관리봇 후기 임베드</span></div>
+  <div class="sec-h"><h2>20. 홍보물·디스코드</h2><span class="src">A4 홍보지(2026-12)·관리봇 후기 임베드</span></div>
   <p class="lead">형식별 크기·구성·확인 목록은 <a href="https://github.com/kwonjs0604/brixel-design-demo/blob/main/PROMO-GUIDE.md">PROMO-GUIDE.md</a>에 있습니다. 인쇄물과 홍보 이미지도 같은 토큰과 Pretendard를 씁니다. 디스코드 글만 예외로 줄머리 이모지를 쓸 수 있고, 사이트·콘솔·인쇄물에는 쓰지 않습니다.</p>
   <ul class="rules">
     <li>A4 홍보지: 위쪽 파랑 띠(#1B64DA)에 로고, 제목 48~56px 700</li>
-    <li>가격은 16번 가격표, 상태는 네모 + 글자</li>
+    <li>가격은 18번 가격표, 상태는 네모 + 글자</li>
     <li>맨 아래 잉크 띠(#191F28)에 사이트 주소를 크게</li>
     <li>인쇄 글자 9pt 이상(본문 11pt), 가격 기준 날짜 한 줄</li>
     <li class="no">보라·파랑 그라데이션, 빛번짐, 장식 이모지</li>
@@ -786,11 +879,17 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
 
 <!-- 17. 변경 기록 -->
 <section id="log">
-  <div class="sec-h"><h2>19. 변경 기록·남은 일</h2></div>
-  <p class="label" style="margin-top:0">2026-12-06 (v2.1: 움직임·브랜드)</p>
+  <div class="sec-h"><h2>21. 변경 기록·남은 일</h2></div>
+  <p class="label" style="margin-top:0">2026-12-06 (v2.2: 반응형·접근성)</p>
+  <ul class="log">
+    <li>6번 반응형: 기준 폭 560·960·1200을 내용 크기에서 계산, 폭마다 바뀌는 것 표, 지금 보는 폭 표시</li>
+    <li>7번 접근성·다크 모드, 2번 색에 차트 색 순서, 4번에 레이어(z-index) 여섯 층</li>
+    <li>이 페이지도 같은 기준 폭(960·560)으로 맞춤</li>
+  </ul>
+  <p class="label">2026-12-06 (v2.1: 움직임·브랜드)</p>
   <ul class="log">
     <li>5번 움직임 추가: 시간 120·200·320·520, 곡선 4개, 거리 8·16·24, 차례 60ms, 누름 .97. 직접 재생해 보는 견본</li>
-    <li>1번 브랜드·말투 추가, 18번 홍보물에 형식별 규격과 확인 목록</li>
+    <li>1번 브랜드·말투 추가, 홍보물 항목에 형식별 규격과 확인 목록</li>
     <li>모든 부품 값을 계산 규칙에 맞춤: 탭 48/16, 세그먼트 36, 스위치 44×24, 지표 숫자 28, 진행바 8, 모달 440·제목 20, 히어로 48/60, 굵기 500 제거</li>
     <li>깨짐 수정: 버튼 모양이 빠져 납작하게 보이던 것, 모바일에서 로고가 칸 밖으로 나가고 화면이 가로로 밀리던 것, 위 막대 글자가 세로로 쪼개지던 것</li>
   </ul>
@@ -810,8 +909,8 @@ html[data-site-theme="dark"] .toast{background:#3C3C47}
     <li>14~16번(상품 상태·가격표, 일러스트·도식, 홍보물·디스코드) 추가</li>
   </ul>
   <p class="label">2026-11-14</p>
-  <ul class="log"><li>첫 초안: 토스·스파르타·마스터카드 문서를 합쳐 색·타이포·간격·컴포넌트 정의</li></ul>
-  <p class="label">사이트 코드 반영 (DESIGN-SYSTEM.md 7장 순서)</p>
+  <ul class="log"><li>첫 초안: 색·타이포·간격·컴포넌트 정의</li></ul>
+  <p class="label">사이트 코드 반영 (DESIGN-SYSTEM.md 부록 B 순서)</p>
   <ul class="log">
     <li>끝남 1·2: 토큰(글자·줄높이·컨트롤·로고 색·움직임), 공용 부품(버튼·입력·배지·체크박스, 콘솔 버튼·입력), 움직임 토큰</li>
     <li>남음 3: 공개 페이지 제목과 14px 미만 글자</li>
@@ -867,6 +966,10 @@ const mv=document.getElementById("mv");
 const play=()=>{mv.classList.remove("mv-run");void mv.offsetWidth;mv.classList.add("mv-run");};
 document.getElementById("mv-play").onclick=play;
 document.getElementById("pop-btn").onclick=()=>{const p=document.getElementById("pop");p.style.animation="none";void p.offsetWidth;p.style.animation="";};
+const bp=()=>{const w=innerWidth,c=Math.min(Math.max(w,320),1440);document.getElementById("bp-now").style.left=`${(c-320)/1120*100}%`;
+  const band=w<=560?"560 이하: 한 단, 여백 16":w<=960?"561~960: 두 단, 메뉴 패널":w<=1200?"961~1200: 세 단, 여백 24":"1200 넘음: 가운데 1200";
+  document.getElementById("bp-text").textContent=`지금 폭 ${w}px · ${band}`;};
+bp();addEventListener("resize",bp);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){play();o.disconnect();}},{threshold:.3}).observe(mv);
 </script>
 </body>

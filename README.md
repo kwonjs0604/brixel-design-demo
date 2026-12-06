@@ -1,24 +1,54 @@
-# BRIXEL 디자인 시스템 데모
+# BRIXEL 디자인 시스템
 
-리디자인 방향을 보기 위한 정적 데모입니다. 실제 서비스와 연결되어 있지 않습니다.
+[BRIXEL](https://brixel.cc) 웹사이트·콘솔·홍보물을 만드는 기준입니다. 모든 값은 로고에서 잰 색과 몇 가지 계산식에서 나오고, 문서마다 그 근거를 적어 두었습니다.
 
-- [메인](https://kwonjs0604.github.io/brixel-design-demo/)
-- [상품 상세](https://kwonjs0604.github.io/brixel-design-demo/product.html)
-- [콘솔](https://kwonjs0604.github.io/brixel-design-demo/console.html) · [서버 상세](https://kwonjs0604.github.io/brixel-design-demo/console.html#server)
-- [디자인 토큰·컴포넌트](https://kwonjs0604.github.io/brixel-design-demo/design-system.html)
+**현재 판:** v2.2 (2026-12-06)
 
-`?theme=dark` 또는 `?theme=light`를 붙이면 테마를 고정해서 볼 수 있습니다.
+## 보기
 
-## 디자인 시스템 v2 (2026-12-06)
+| | |
+| --- | --- |
+| [디자인 시스템 견본](https://kwonjs0604.github.io/brixel-design-demo/design-system.html) | 색·글자·움직임·반응형·부품을 직접 보고 눌러 보는 페이지 |
+| [메인 예시](https://kwonjs0604.github.io/brixel-design-demo/) | 공개 사이트 첫 화면 |
+| [상품 상세 예시](https://kwonjs0604.github.io/brixel-design-demo/product.html) | 요금제 고르기와 결제 상자 |
+| [콘솔 예시](https://kwonjs0604.github.io/brixel-design-demo/console.html) | 고객 콘솔과 서버 상세 |
 
-- **규칙 문서:** [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). 값마다 왜 그 숫자인지(로고 측정, 계산식), 부품 20여 개의 위치·구조·크기·상태·문구, 지금 사이트와 다른 점, 고치는 순서가 들어 있습니다.
-- **브랜드 가이드:** [BRAND-GUIDE.md](BRAND-GUIDE.md). 이름, 로고 쓰는 법, 색 비율, 글꼴, 말투와 쓰지 않는 말, 브릭이·도식·캡처 규칙.
-- **홍보물 가이드:** [PROMO-GUIDE.md](PROMO-GUIDE.md). 쇼츠·썸네일·인쇄 A4·디스코드·블로그의 크기와 구성, 만들기 전 확인 목록, UTM, 법적 주의.
-- **눈으로 보는 견본:** [design-system.html](https://kwonjs0604.github.io/brixel-design-demo/design-system.html)
-- **실제 값의 출처:** 사이트 코드 `src/app/tokens.css`(값), `src/app/brx.css`·`console-brx.css`(부품). 이 저장소의 문서는 사이트 `docs/design-system.md`와 같은 내용입니다.
+주소 뒤에 `?theme=dark` 또는 `?theme=light`를 붙이면 테마를 고정해서 볼 수 있습니다. 예시 화면의 이름·주문 번호·가격은 꾸민 값입니다.
 
-## 2026-12-06 업데이트 (v1.1)
+## 문서
 
-- 디자인 시스템 페이지에 로고(0번), 상품 상태·가격표(14번), 일러스트·도식(15번), 홍보물·디스코드(16번), 변경 기록·남은 일(17번)을 추가했습니다.
-- 최소 글자 크기를 14px로 올렸습니다. 그림자·고정폭 글꼴은 사이트 `src/app/tokens.css` 값에 맞췄습니다.
-- 로고와 브릭이 그림은 이 저장소 `brand/` 폴더에 있습니다. 예전 주소(dev.js-server.click)를 더 이상 쓰지 않습니다.
+| 문서 | 내용 |
+| --- | --- |
+| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) | 로고 측정, 숫자를 만드는 규칙, 토큰(색·글자·간격·움직임·레이어·차트), 반응형, 부품 20여 개 규격, 접근성, 다크 모드 |
+| [BRAND-GUIDE.md](BRAND-GUIDE.md) | BRIXEL이 무엇인지, 이름 표기, 로고 쓰는 법, 색 비율, 글꼴, 말투, 움직임 성격, 그림 |
+| [PROMO-GUIDE.md](PROMO-GUIDE.md) | 쇼츠·썸네일·A4·디스코드·블로그 규격, 만들기 전 확인 목록, 링크 규칙 |
+
+## 한눈에
+
+| | |
+| --- | --- |
+| 강조색 | `#1B64DA` (로고 파랑과 깊은 파랑 사이, 흰 글자 대비 5.41:1) |
+| 글꼴 | Pretendard |
+| 글자 크기 | 14 · 16 · 20 · 24 · 28 · 32 · 40 · 48 (16 × 1.2ⁿ, 최소 14) |
+| 버튼·입력 높이 | 32 · 44 · 56 (44 = 손가락 최소 크기) |
+| 라운드 | 6 · 8 · 12 · 16 |
+| 움직임 | 120 · 200 · 320 · 520ms, 거리 8 · 16 · 24px |
+| 기준 폭 | 560 · 960 · 1200 |
+
+## 파일
+
+```
+brand/              로고 심볼(48·96·192·512px), 워드마크, 브릭이 그림, 도식
+brixel.css          예시 페이지 공용 스타일
+design-system.html  견본 페이지
+index.html · product.html · console.html  예시 화면
+```
+
+로고와 브릭이 그림은 BRIXEL 것입니다. 이 저장소의 그림 파일을 다른 서비스나 상품에 쓰지 마세요.
+
+## 판 기록
+
+- **v2.2 (2026-12-06)** 반응형 기준 폭 계산, 접근성, 다크 모드, 레이어, 차트 색
+- **v2.1 (2026-12-06)** 움직임 규칙, 브랜드 가이드, 홍보물 가이드
+- **v2 (2026-12-06)** 로고 측정에서 출발한 계산 규칙, 최소 글자 14, 버튼 32/44/56
+- **v1 (2026-11-14)** 첫 초안
