@@ -9,7 +9,13 @@
 
 `?theme=dark` 또는 `?theme=light`를 붙이면 테마를 고정해서 볼 수 있습니다.
 
-## 2026-12-06 업데이트
+## 디자인 시스템 v2 (2026-12-06)
+
+- **규칙 문서:** [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). 값마다 왜 그 숫자인지(로고 측정, 계산식), 부품 20여 개의 위치·구조·크기·상태·문구, 지금 사이트와 다른 점, 고치는 순서가 들어 있습니다.
+- **눈으로 보는 견본:** [design-system.html](https://kwonjs0604.github.io/brixel-design-demo/design-system.html)
+- **실제 값의 출처:** 사이트 코드 `src/app/tokens.css`(값), `src/app/brx.css`·`console-brx.css`(부품). 이 저장소의 문서는 사이트 `docs/design-system.md`와 같은 내용입니다.
+
+## 2026-12-06 업데이트 (v1.1)
 
 - 디자인 시스템 페이지에 로고(0번), 상품 상태·가격표(14번), 일러스트·도식(15번), 홍보물·디스코드(16번), 변경 기록·남은 일(17번)을 추가했습니다.
 - 최소 글자 크기를 14px로 올렸습니다. 그림자·고정폭 글꼴은 사이트 `src/app/tokens.css` 값에 맞췄습니다.
